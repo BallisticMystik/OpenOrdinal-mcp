@@ -13,11 +13,10 @@ if ! command -v bun &> /dev/null; then
     exit 1
 fi
 
-# Check for Node.js
+# Check for Node.js (optional - Bun can handle most cases)
 if ! command -v node &> /dev/null; then
-    echo "❌ Node.js not found. Please install Node.js first."
-    echo "   Visit: https://nodejs.org"
-    exit 1
+    echo "⚠️  Node.js not found, but Bun can handle most cases."
+    echo "   If you encounter issues, install Node.js from: https://nodejs.org"
 fi
 
 echo "✅ Prerequisites check passed!"

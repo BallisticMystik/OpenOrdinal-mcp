@@ -1,5 +1,44 @@
 /* Open Ordinal MCP Server - Condor 80s Pixelated CSS */
 
+/* CSS Variables for Theming */
+:root {
+    --primary-color: #00ff00;
+    --secondary-color: #00aa00;
+    --background-color: #000000;
+    --text-color: #00ff00;
+    --border-color: #00ff00;
+    --accent-color: #00ff00;
+    --success-color: #00ff00;
+    --warning-color: #ffaa00;
+    --error-color: #ff0000;
+    --info-color: #0088ff;
+}
+
+/* Theme Variables */
+.theme-cyber {
+    --primary-color: #00ffff;
+    --secondary-color: #0088ff;
+    --background-color: #000011;
+    --text-color: #00ffff;
+    --border-color: #00ffff;
+}
+
+.theme-matrix {
+    --primary-color: #00ff00;
+    --secondary-color: #00aa00;
+    --background-color: #000000;
+    --text-color: #00ff00;
+    --border-color: #00ff00;
+}
+
+.theme-neon {
+    --primary-color: #ff00ff;
+    --secondary-color: #ff0088;
+    --background-color: #110000;
+    --text-color: #ff00ff;
+    --border-color: #ff00ff;
+}
+
 /* Reset and Base Styles */
 * {
     margin: 0;
@@ -14,8 +53,8 @@ html {
 
 body {
     font-family: 'Press Start 2P', monospace;
-    background: #000;
-    color: #00ff00;
+    background: var(--background-color);
+    color: var(--text-color);
     line-height: 1.6;
     overflow-x: hidden;
     min-height: 100vh;
@@ -23,13 +62,13 @@ body {
 
 /* Header Styles */
 .header {
-    background: linear-gradient(135deg, #001100, #003300);
-    border: 3px solid #00ff00;
+    background: linear-gradient(135deg, var(--background-color), var(--secondary-color));
+    border: 3px solid var(--border-color);
     border-radius: 0;
     padding: 20px;
     margin: 10px;
     box-shadow: 
-        0 0 20px #00ff00,
+        0 0 20px var(--primary-color),
         inset 0 0 20px rgba(0, 255, 0, 0.1);
     position: relative;
 }
@@ -41,7 +80,7 @@ body {
     left: -3px;
     right: -3px;
     bottom: -3px;
-    background: linear-gradient(45deg, #00ff00, #008800, #00ff00);
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--primary-color));
     border-radius: 0;
     z-index: -1;
     animation: borderGlow 2s linear infinite;
@@ -58,18 +97,18 @@ body {
 
 .title {
     font-size: 1.5rem;
-    color: #00ff00;
+    color: var(--primary-color);
     text-shadow: 
-        2px 2px 0px #008800,
-        4px 4px 0px #004400,
-        0 0 10px #00ff00;
+        2px 2px 0px var(--secondary-color),
+        4px 4px 0px var(--secondary-color),
+        0 0 10px var(--primary-color);
     margin-bottom: 10px;
     letter-spacing: 2px;
 }
 
 .subtitle {
     font-size: 0.8rem;
-    color: #008800;
+    color: var(--secondary-color);
     margin-bottom: 15px;
     letter-spacing: 1px;
 }
@@ -124,6 +163,122 @@ body {
     padding: 20px;
     max-width: 1400px;
     margin: 0 auto;
+}
+
+/* Terminal Section - Right under header */
+.terminal-section {
+    background: var(--background-color);
+    border: 2px solid var(--border-color);
+    border-radius: 0;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.terminal-title {
+    color: var(--primary-color);
+    font-size: 1rem;
+    margin: 0;
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+.terminal-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.command-input-container {
+    margin-bottom: 15px;
+}
+
+.command-input {
+    width: 100%;
+    background: var(--background-color);
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+    padding: 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.8rem;
+    border-radius: 0;
+    transition: all 0.3s ease;
+}
+
+.command-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.command-output {
+    background: #000;
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    line-height: 1.4;
+}
+
+.output-line {
+    display: flex;
+    margin-bottom: 5px;
+    color: var(--text-color);
+}
+
+.timestamp {
+    color: var(--secondary-color);
+    margin-right: 10px;
+    min-width: 80px;
+}
+
+.output-text {
+    color: var(--text-color);
+    word-wrap: break-word;
+}
+
+/* Tool Parameters Section - Right below terminal */
+.tool-parameters {
+    background: var(--background-color);
+    border: 2px solid var(--border-color);
+    border-radius: 0;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+.parameter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.parameter-title {
+    color: var(--primary-color);
+    font-size: 1rem;
+    margin: 0;
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+.parameter-content {
+    background: #000;
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    line-height: 1.4;
 }
 
 /* Tool Categories */
@@ -2590,9 +2745,635 @@ button:focus {
     transition: none !important;
 }
 
+/* Layout System */
+.layout-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.layout-option {
+    background: #001100;
+    border: 2px solid #00ff00;
+    border-radius: 5px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.layout-option:hover {
+    background: #002200;
+    box-shadow: 0 0 10px #00ff00;
+    transform: translateY(-2px);
+}
+
+.layout-option h4 {
+    color: #00ff00;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+}
+
+.layout-option p {
+    color: #008800;
+    font-size: 0.6rem;
+    line-height: 1.4;
+}
+
+.layout-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    background: #001100;
+    border: 1px solid #00ff00;
+    border-radius: 5px;
+}
+
+.layout-controls label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #00ff00;
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+.layout-controls input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #00ff00;
+}
+
+/* Layout Modes */
+.layout-default {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.layout-stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.layout-floating .parameter-panel,
+.layout-floating .terminal-panel {
+    position: absolute;
+    background: #001100;
+    border: 2px solid #00ff00;
+    border-radius: 5px;
+    padding: 15px;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+    resize: both;
+    overflow: auto;
+    min-width: 300px;
+    min-height: 200px;
+}
+
+.layout-floating .parameter-panel {
+    top: 100px;
+    left: 50px;
+    width: 400px;
+    height: 300px;
+}
+
+.layout-floating .terminal-panel {
+    top: 100px;
+    right: 50px;
+    width: 500px;
+    height: 400px;
+}
+
+.layout-compact {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 10px;
+}
+
+.layout-compact .parameter-panel {
+    max-width: 300px;
+}
+
+.layout-wide {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.layout-wide .terminal-panel {
+    width: 100%;
+    height: 60vh;
+}
+
+/* Draggable Panels */
+.draggable {
+    cursor: move;
+    user-select: none;
+}
+
+.draggable:hover {
+    box-shadow: 0 0 20px #00ff00;
+}
+
+.dragging {
+    opacity: 0.8;
+    z-index: 1000;
+}
+
+/* Snap Zones */
+.snap-zone {
+    position: absolute;
+    background: rgba(0, 255, 0, 0.1);
+    border: 2px dashed #00ff00;
+    border-radius: 5px;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.snap-zone.active {
+    background: rgba(0, 255, 0, 0.3);
+    border-color: #00ff00;
+    box-shadow: 0 0 15px #00ff00;
+}
+
+.snap-zone.top {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+}
+
+.snap-zone.bottom {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+}
+
+.snap-zone.left {
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+}
+
+.snap-zone.right {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 50px;
+}
+
+.snap-zone.center {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 100px;
+}
+
+/* Resize Handles */
+.resize-handle {
+    position: absolute;
+    background: #00ff00;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.resize-handle:hover {
+    opacity: 1;
+}
+
+.resize-handle.right {
+    top: 0;
+    right: -5px;
+    bottom: 0;
+    width: 10px;
+    cursor: ew-resize;
+}
+
+.resize-handle.bottom {
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    height: 10px;
+    cursor: ns-resize;
+}
+
+.resize-handle.corner {
+    bottom: -5px;
+    right: -5px;
+    width: 10px;
+    height: 10px;
+    cursor: nw-resize;
+}
+
+/* Panel Headers */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #002200;
+    border-bottom: 1px solid #00ff00;
+    cursor: move;
+}
+
+.panel-header h4 {
+    color: #00ff00;
+    font-size: 0.8rem;
+    margin: 0;
+}
+
+.panel-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.panel-controls button {
+    background: none;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 2px 6px;
+    font-size: 0.6rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.panel-controls button:hover {
+    background: #00ff00;
+    color: #000;
+}
+
+/* Layout Indicators */
+.layout-indicator {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: #001100;
+    border: 1px solid #00ff00;
+    border-radius: 3px;
+    padding: 5px 10px;
+    color: #00ff00;
+    font-size: 0.6rem;
+    z-index: 1000;
+}
+
+/* Command Controls Styling */
+.command-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.control-btn {
+    background: linear-gradient(135deg, #001100, #002200);
+    border: 2px solid #00ff00;
+    color: #00ff00;
+    padding: 6px 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+}
+
+.control-btn:hover {
+    background: linear-gradient(135deg, #002200, #003300);
+    box-shadow: 0 0 10px #00ff00;
+    transform: translateY(-1px);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+/* Panel Controls Styling */
+.panel-controls button {
+    background: linear-gradient(135deg, #001100, #002200);
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 3px 6px;
+    font-size: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Press Start 2P', monospace;
+    min-width: 20px;
+    min-height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.panel-controls button:hover {
+    background: linear-gradient(135deg, #002200, #003300);
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+/* Tool Pagination */
+.tool-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 10px;
+    background: #001100;
+    border: 1px solid #00ff00;
+    border-radius: 3px;
+}
+
+.pagination-btn {
+    background: linear-gradient(135deg, #001100, #002200);
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 4px 8px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.4rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 30px;
+    min-height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagination-btn:hover {
+    background: linear-gradient(135deg, #002200, #003300);
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #000;
+    border-color: #004400;
+}
+
+.pagination-info {
+    color: #00ff00;
+    font-size: 0.5rem;
+    font-family: 'Press Start 2P', monospace;
+    margin: 0 10px;
+}
+
+/* Tool Grid Pagination */
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+    min-height: 200px; /* Ensure consistent height */
+}
+
+.tool-grid.hidden {
+    display: none;
+}
+
+.tool-grid.active {
+    display: grid;
+}
+
+/* Category Pagination Controls */
+.category-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 8px;
+    background: #000;
+    border: 1px solid #00ff00;
+    border-radius: 3px;
+}
+
+.category-nav {
+    display: flex;
+    gap: 5px;
+}
+
+.category-nav-btn {
+    background: linear-gradient(135deg, #001100, #002200);
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 3px 6px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.4rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 25px;
+    min-height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.category-nav-btn:hover {
+    background: linear-gradient(135deg, #002200, #003300);
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.category-nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #000;
+    border-color: #004400;
+}
+
+.category-info {
+    color: #00ff00;
+    font-size: 0.4rem;
+    font-family: 'Press Start 2P', monospace;
+}
+
+/* Tool Button Consistency */
+.tool-btn {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px 12px;
+    font-size: 0.5rem;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+/* Ensure uniform tool grid layout */
+.tool-grid .tool-btn {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px;
+    font-size: 0.45rem;
+    line-height: 1.1;
+}
+
+/* Pagination Animation */
+.tool-grid {
+    transition: opacity 0.3s ease;
+}
+
+.tool-grid.page-transition {
+    opacity: 0.5;
+}
+
 .no-shadows * {
     box-shadow: none !important;
     text-shadow: none !important;
+}
+
+/* Bitcoin Price Ticker */
+.bitcoin-ticker {
+    background: linear-gradient(135deg, #001100, #002200);
+    border: 2px solid #00ff00;
+    border-radius: 0;
+    padding: 20px;
+    margin: 20px;
+    box-shadow: 
+        0 0 20px rgba(0, 255, 0, 0.3),
+        inset 0 0 20px rgba(0, 255, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.bitcoin-ticker::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #00ff00, #008800, #00ff00);
+    border-radius: 0;
+    z-index: -1;
+    animation: borderGlow 3s linear infinite;
+}
+
+.ticker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.ticker-title {
+    font-size: 0.8rem;
+    color: #00ff00;
+    text-shadow: 0 0 5px #00ff00;
+    margin: 0;
+}
+
+.ticker-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.ticker-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.price-display {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.current-price, .price-change {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(0, 255, 0, 0.1);
+    border: 1px solid #00ff00;
+    border-radius: 3px;
+}
+
+.price-label, .change-label {
+    color: #008800;
+    font-size: 0.6rem;
+    font-weight: bold;
+}
+
+.price-value {
+    color: #00ff00;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-shadow: 0 0 5px #00ff00;
+}
+
+.price-change.positive {
+    color: #00ff00;
+    text-shadow: 0 0 5px #00ff00;
+}
+
+.price-change.negative {
+    color: #ff4444;
+    text-shadow: 0 0 5px #ff4444;
+}
+
+.market-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: rgba(0, 255, 0, 0.05);
+    border: 1px solid #004400;
+    border-radius: 3px;
+}
+
+.stat-label {
+    color: #008800;
+    font-size: 0.5rem;
+}
+
+.stat-value {
+    color: #00ff00;
+    font-size: 0.6rem;
+    font-weight: bold;
+}
+
+/* Price Ticker Animation */
+@keyframes priceUpdate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.price-value.updating {
+    animation: priceUpdate 0.5s ease-in-out;
+}
+
+/* Responsive Bitcoin Ticker */
+@media (max-width: 768px) {
+    .ticker-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .ticker-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .ticker-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
 
 .no-blur * {
@@ -2786,6 +3567,178 @@ button:focus {
     border-color: #ff0000;
 }
 
+/* Sprite Viewer Modal */
+.sprite-viewer-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.viewer-header {
+    background: linear-gradient(135deg, #001100, #003300);
+    border: 3px solid #00ff00;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 20px #00ff00;
+}
+
+.viewer-header h3 {
+    color: #00ff00;
+    font-size: 14px;
+    margin: 0;
+}
+
+.viewer-content {
+    background: #000;
+    border: 2px solid #00ff00;
+    padding: 20px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.sprite-canvas-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: #111;
+    border: 1px solid #333;
+    padding: 10px;
+}
+
+#spriteCanvas {
+    border: 1px solid #00ff00;
+    background: #000;
+    cursor: crosshair;
+}
+
+.animation-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #111;
+    border: 1px solid #333;
+}
+
+.animation-controls button {
+    background: #003300;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    padding: 8px 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.animation-controls button:hover {
+    background: #00ff00;
+    color: #000;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+#frameSlider {
+    flex: 1;
+    margin: 0 10px;
+    background: #333;
+    outline: none;
+    cursor: pointer;
+}
+
+#frameSlider::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #00ff00;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+#frameSlider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #00ff00;
+    border-radius: 0;
+    cursor: pointer;
+    border: none;
+}
+
+#frameInfo {
+    color: #00ff00;
+    font-size: 8px;
+    min-width: 80px;
+}
+
+.viewer-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.viewer-options button {
+    background: #003300;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    padding: 8px 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.viewer-options button:hover {
+    background: #00ff00;
+    color: #000;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+/* Aseprite MCP Tools Category */
+.aseprite-mcp-tools {
+    background: linear-gradient(135deg, #001a00, #003300);
+    border: 2px solid #00ff00;
+    border-radius: 0;
+    padding: 15px;
+    margin: 10px 0;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+.aseprite-mcp-tools .category-title {
+    color: #00ff00;
+    font-size: 12px;
+    margin-bottom: 15px;
+    text-align: center;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+/* Prompt-to-Sprite Tools Category */
+.prompt-sprite-tools {
+    background: linear-gradient(135deg, #1a001a, #330033);
+    border: 2px solid #ff00ff;
+    border-radius: 0;
+    padding: 15px;
+    margin: 10px 0;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+}
+
+.prompt-sprite-tools .category-title {
+    color: #ff00ff;
+    font-size: 12px;
+    margin-bottom: 15px;
+    text-align: center;
+    text-shadow: 0 0 10px #ff00ff;
+}
+
 /* Print styles */
 @media print {
     .header {
@@ -2804,4 +3757,136 @@ button:focus {
         background: white;
         color: black;
     }
+}
+
+/* Viking Game Styles */
+.game-container {
+    text-align: center;
+    padding: 20px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: var(--background-color);
+    border: 2px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.game-info div {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+#vikingGameCanvas {
+    border: 3px solid var(--border-color);
+    background: #000;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    margin: 20px 0;
+}
+
+.game-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.control-info {
+    text-align: center;
+    color: var(--text-color);
+}
+
+.control-info p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+.game-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.game-buttons button {
+    background: var(--background-color);
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.game-buttons button:hover {
+    background: var(--primary-color);
+    color: var(--background-color);
+}
+
+/* Matrix Rain Effect */
+.theme-matrix body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(90deg, transparent 98%, #00ff00 100%),
+        linear-gradient(0deg, transparent 98%, #00ff00 100%);
+    background-size: 2px 2px;
+    animation: matrixRain 20s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+@keyframes matrixRain {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+}
+
+.theme-matrix .header::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(45deg, #00ff00, #00aa00, #00ff00);
+    border-radius: 0;
+    z-index: -1;
+    animation: borderGlow 2s linear infinite, matrixPulse 3s ease-in-out infinite;
+}
+
+@keyframes matrixPulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* Enhanced Matrix Rain Effect */
+.theme-matrix body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, transparent 0%, rgba(0, 255, 0, 0.1) 50%, transparent 100%),
+        radial-gradient(circle at 80% 20%, transparent 0%, rgba(0, 255, 0, 0.1) 50%, transparent 100%),
+        radial-gradient(circle at 40% 80%, transparent 0%, rgba(0, 255, 0, 0.1) 50%, transparent 100%);
+    animation: matrixGlow 15s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -2;
+}
+
+@keyframes matrixGlow {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
 }

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Game Buttons Test</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #00ff00;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #001100;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .test-button {
+            background: #000;
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            padding: 15px 30px;
+            margin: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .test-button:hover {
+            background: #00ff00;
+            color: #000;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+        }
+        .output {
+            background: #000;
+            padding: 15px;
+            border: 1px solid #00ff00;
+            margin: 20px 0;
+            text-align: left;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎮 Viking Game Buttons Test</h1>
+        <p>Testing if the game buttons are properly connected</p>
+        
+        <div class="status" id="status">
+            Ready to test game buttons!
+        </div>
+        
+        <div>
+            <button class="test-button" onclick="testStartGame()">🎯 Test Start Game</button>
+            <button class="test-button" onclick="testPauseGame()">⏸️ Test Pause Game</button>
+            <button class="test-button" onclick="testResetGame()">🔄 Test Reset Game</button>
+            <button class="test-button" onclick="testGameControls()">ℹ️ Test Game Controls</button>
+        </div>
+        
+        <div class="output" id="output">
+            <div>🚀 Game button test ready!</div>
+        </div>
+    </div>
+
+    <script>
+        function log(message) {
+            const output = document.getElementById('output');
+            const timestamp = new Date().toLocaleTimeString();
+            output.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        function updateStatus(message) {
+            document.getElementById('status').textContent = message;
+        }
+        
+        async function testStartGame() {
+            updateStatus('Testing Start Game button...');
+            log('🎯 Testing Start Game button...');
+            
+            try {
+                const response = await fetch('http://localhost:3001/mcp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        method: 'tools/call',
+                        params: {
+                            name: 'start_viking_game',
+                            arguments: {}
+                        }
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    log('✅ Start Game button working!');
+                    updateStatus('Start Game button: WORKING');
+                } else {
+                    log(`❌ Start Game failed: ${result.error || 'Unknown error'}`);
+                    updateStatus('Start Game button: FAILED');
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`);
+                updateStatus('Start Game button: ERROR');
+            }
+        }
+        
+        async function testPauseGame() {
+            updateStatus('Testing Pause Game button...');
+            log('⏸️ Testing Pause Game button...');
+            
+            try {
+                const response = await fetch('http://localhost:3001/mcp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        method: 'tools/call',
+                        params: {
+                            name: 'pause_viking_game',
+                            arguments: {}
+                        }
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    log('✅ Pause Game button working!');
+                    updateStatus('Pause Game button: WORKING');
+                } else {
+                    log(`❌ Pause Game failed: ${result.error || 'Unknown error'}`);
+                    updateStatus('Pause Game button: FAILED');
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`);
+                updateStatus('Pause Game button: ERROR');
+            }
+        }
+        
+        async function testResetGame() {
+            updateStatus('Testing Reset Game button...');
+            log('🔄 Testing Reset Game button...');
+            
+            try {
+                const response = await fetch('http://localhost:3001/mcp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        method: 'tools/call',
+                        params: {
+                            name: 'reset_viking_game',
+                            arguments: {}
+                        }
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    log('✅ Reset Game button working!');
+                    updateStatus('Reset Game button: WORKING');
+                } else {
+                    log(`❌ Reset Game failed: ${result.error || 'Unknown error'}`);
+                    updateStatus('Reset Game button: FAILED');
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`);
+                updateStatus('Reset Game button: ERROR');
+            }
+        }
+        
+        async function testGameControls() {
+            updateStatus('Testing Game Controls button...');
+            log('ℹ️ Testing Game Controls button...');
+            
+            try {
+                const response = await fetch('http://localhost:3001/mcp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        method: 'tools/call',
+                        params: {
+                            name: 'show_game_controls',
+                            arguments: {}
+                        }
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    log('✅ Game Controls button working!');
+                    updateStatus('Game Controls button: WORKING');
+                } else {
+                    log(`❌ Game Controls failed: ${result.error || 'Unknown error'}`);
+                    updateStatus('Game Controls button: FAILED');
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`);
+                updateStatus('Game Controls button: ERROR');
+            }
+        }
+        
+        // Initialize
+        log('🚀 Game button test ready!');
+        log('💡 Click the buttons to test if they are properly connected to the server.');
+    </script>
+</body>
+</html>

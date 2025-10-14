@@ -1,127 +1,22 @@
 {
-  "frontend_development_prompts": {
-    "task_1_core_html": {
-      "prompt": "Create the core HTML structure for the Open Ordinal MCP Server frontend with 80s pixelated styling. Include: 1) HTML5 semantic structure, 2) 80s pixelated CSS with green terminal theme, 3) Press Start 2P font integration, 4) Responsive grid layout for 7 tool categories, 5) Basic navigation structure. Deliverables: ui/index.html, ui/styles.css, ui/scripts.js",
+  "chainable_prompts": [
+    {
+      "id": "1",
+      "title": "Replace Placeholder Core Ordinal Functions",
+      "description": "Replace placeholder implementations with real API calls for get_ordinal_info, search_ordinals, get_ordinal_metadata, stitch_ordinals, and bootstrap_ordinal",
+      "prompt": "Replace the placeholder implementations in index.ts for the following tools with real API calls to ordinals.com and other Bitcoin ordinal services:\n\n1. get_ordinal_info - Make real API call to fetch inscription data\n2. search_ordinals - Implement real search functionality\n3. get_ordinal_metadata - Fetch real metadata from ordinal inscriptions\n4. stitch_ordinals - Implement real ordinal stitching functionality\n5. bootstrap_ordinal - Add real bootstrap functionality\n\nFor each tool, replace the placeholder return statements with actual API calls, proper error handling, and meaningful responses. Use the ordinals.com API and other relevant Bitcoin ordinal services.",
+      "files_to_modify": ["index.ts"],
       "dependencies": [],
-      "estimated_time": "2-3 hours",
-      "priority": "HIGH",
-      "success_criteria": "HTML structure complete, 80s styling applied, responsive layout working"
+      "estimated_time": "2-3 hours"
     },
-    "task_2_tool_menu": {
-      "prompt": "Implement interactive tool menu system for all 38+ tools. Include: 1) Dynamic menu generation from tool definitions, 2) Category-based organization (7 categories), 3) Tool parameter input forms, 4) Real-time tool execution, 5) Result display system. Deliverables: Tool menu component, parameter forms, result display, execution engine",
-      "dependencies": ["task_1_core_html"],
-      "estimated_time": "3-4 hours",
-      "priority": "HIGH",
-      "success_criteria": "All 38+ tools accessible through menus, parameter forms working, results displayed"
-    },
-    "task_3_mcp_integration": {
-      "prompt": "Connect frontend to actual MCP server. Include: 1) WebSocket connection to MCP server, 2) Tool execution API calls, 3) Real-time result streaming, 4) Error handling and feedback, 5) Connection status monitoring. Deliverables: MCP client library, WebSocket manager, execution API, error handling",
-      "dependencies": ["task_2_tool_menu"],
-      "estimated_time": "4-5 hours",
-      "priority": "HIGH",
-      "success_criteria": "MCP server connected, tools executing, real-time results, error handling working"
-    },
-    "task_4_command_history": {
-      "prompt": "Add command history and autocomplete functionality. Include: 1) Command history storage, 2) Arrow key navigation, 3) Autocomplete suggestions, 4) Command templates, 5) Quick command shortcuts. Deliverables: History system, autocomplete, navigation, templates",
-      "dependencies": ["task_3_mcp_integration"],
-      "estimated_time": "2-3 hours",
-      "priority": "MEDIUM",
-      "success_criteria": "Command history working, autocomplete functional, navigation smooth"
-    },
-    "task_5_result_display": {
-      "prompt": "Create tool result display with formatted output. Include: 1) Formatted output display, 2) Syntax highlighting, 3) Result export functionality, 4) Copy to clipboard, 5) Result history. Deliverables: Output formatter, syntax highlighter, export system, clipboard integration",
-      "dependencies": ["task_3_mcp_integration"],
-      "estimated_time": "3-4 hours",
-      "priority": "MEDIUM",
-      "success_criteria": "Results formatted nicely, syntax highlighting working, export functional"
-    },
-    "task_6_file_management": {
-      "prompt": "Add file upload/download functionality for ordinal assets. Include: 1) File upload interface, 2) File browser, 3) Drag & drop support, 4) File preview, 5) Download functionality. Deliverables: Upload interface, file browser, drag-drop, preview system, download manager",
-      "dependencies": ["task_3_mcp_integration"],
-      "estimated_time": "3-4 hours",
-      "priority": "MEDIUM",
-      "success_criteria": "File upload working, browser functional, drag-drop smooth, preview accurate"
-    },
-    "task_7_sprite_preview": {
-      "prompt": "Implement sprite preview and game asset management. Include: 1) Sprite preview canvas, 2) Sprite animation playback, 3) Sprite metadata display, 4) Sprite export functionality, 5) Sprite collection management. Deliverables: Preview canvas, animation system, metadata viewer, export tools, collection manager",
-      "dependencies": ["task_6_file_management"],
-      "estimated_time": "4-5 hours",
-      "priority": "MEDIUM",
-      "success_criteria": "Sprite preview working, animations smooth, metadata accurate, export functional"
-    },
-    "task_8_collection_browser": {
-      "prompt": "Create ordinal collection browser and metadata viewer. Include: 1) Collection grid view, 2) Ordinal detail viewer, 3) Metadata display, 4) Collection statistics, 5) Search and filter. Deliverables: Grid view, detail viewer, metadata display, statistics, search system",
-      "dependencies": ["task_3_mcp_integration"],
-      "estimated_time": "4-5 hours",
-      "priority": "MEDIUM",
-      "success_criteria": "Collections browsable, details viewable, metadata displayed, search working"
-    },
-    "task_9_market_data": {
-      "prompt": "Add Bitcoin price ticker and market data display. Include: 1) Bitcoin price ticker, 2) Market data charts, 3) Ordinal collection stats, 4) Price alerts, 5) Market trends. Deliverables: Price ticker, chart system, collection stats, alert system, trend analysis",
-      "dependencies": ["task_3_mcp_integration"],
-      "estimated_time": "3-4 hours",
-      "priority": "MEDIUM",
-      "success_criteria": "Price ticker working, charts displaying, stats accurate, alerts functional"
-    },
-    "task_10_tutorials": {
-      "prompt": "Create guided tutorials and onboarding flow. Include: 1) Interactive tutorials, 2) Step-by-step guides, 3) Tool demonstrations, 4) Best practices, 5) Onboarding flow. Deliverables: Tutorial system, step guides, demonstrations, best practices, onboarding",
-      "dependencies": ["task_2_tool_menu"],
-      "estimated_time": "3-4 hours",
-      "priority": "LOW",
-      "success_criteria": "Tutorials working, guides clear, demonstrations helpful, onboarding smooth"
-    },
-    "task_11_help_system": {
-      "prompt": "Add help system with contextual tooltips. Include: 1) Contextual tooltips, 2) Help documentation, 3) Video tutorials, 4) FAQ system, 5) Support contact. Deliverables: Tooltip system, documentation, video player, FAQ, support contact",
-      "dependencies": ["task_2_tool_menu"],
-      "estimated_time": "2-3 hours",
-      "priority": "LOW",
-      "success_criteria": "Tooltips helpful, documentation complete, videos working, FAQ useful"
-    },
-    "task_12_user_preferences": {
-      "prompt": "Implement user preferences and customization. Include: 1) Theme customization, 2) Layout preferences, 3) Tool shortcuts, 4) Notification settings, 5) Session management. Deliverables: Theme system, layout options, shortcuts, notifications, session manager",
-      "dependencies": ["task_1_core_html"],
-      "estimated_time": "2-3 hours",
-      "priority": "LOW",
-      "success_criteria": "Themes working, layout customizable, shortcuts functional, notifications working"
-    },
-    "task_13_performance": {
-      "prompt": "Add performance monitoring and optimization. Include: 1) Code optimization, 2) Lazy loading, 3) Caching strategies, 4) Performance monitoring, 5) Memory management. Deliverables: Optimized code, lazy loading, caching, monitoring, memory management",
-      "dependencies": ["all_previous_tasks"],
-      "estimated_time": "2-3 hours",
-      "priority": "LOW",
-      "success_criteria": "Code optimized, loading fast, caching effective, monitoring accurate"
-    },
-    "task_14_accessibility": {
-      "prompt": "Implement accessibility features and keyboard shortcuts. Include: 1) Keyboard navigation, 2) Screen reader support, 3) High contrast mode, 4) Font size options, 5) Voice commands. Deliverables: Keyboard nav, screen reader support, contrast mode, font options, voice commands",
-      "dependencies": ["task_1_core_html"],
-      "estimated_time": "2-3 hours",
-      "priority": "LOW",
-      "success_criteria": "Keyboard nav working, screen reader compatible, contrast mode functional, voice commands working"
+    {
+      "id": "2", 
+      "title": "Implement Real Context7 API Integration",
+      "description": "Replace placeholder Context7 functions with real API calls to Context7 service",
+      "prompt": "Replace the placeholder implementations for resolve_library_id and get_library_docs with real Context7 API integration:\n\n1. resolve_library_id - Make real API call to Context7 to resolve library names to IDs\n2. get_library_docs - Fetch real documentation from Context7 service\n\nImplement proper error handling, API key management, and response formatting. Use the Context7 API endpoints and handle rate limiting appropriately.",
+      "files_to_modify": ["index.ts"],
+      "dependencies": ["1"],
+      "estimated_time": "1-2 hours"
     }
-  },
-  "evaluation_criteria": {
-    "functionality": "All 38+ tools accessible and working",
-    "performance": "Load time <2s, smooth interactions",
-    "usability": "Intuitive navigation, clear feedback",
-    "aesthetics": "80s pixelated theme maintained",
-    "accessibility": "WCAG 2.1 AA compliant",
-    "responsiveness": "Works on all screen sizes",
-    "error_handling": "Graceful error recovery",
-    "documentation": "Complete help system"
-  },
-  "chainable_workflow": {
-    "phase_1_foundation": ["task_1_core_html", "task_2_tool_menu", "task_3_mcp_integration"],
-    "phase_2_core_features": ["task_4_command_history", "task_5_result_display", "task_6_file_management"],
-    "phase_3_specialized": ["task_7_sprite_preview", "task_8_collection_browser", "task_9_market_data"],
-    "phase_4_ux": ["task_10_tutorials", "task_11_help_system", "task_12_user_preferences"],
-    "phase_5_optimization": ["task_13_performance", "task_14_accessibility"]
-  },
-  "success_metrics": {
-    "completion_rate": "100% of tasks completed",
-    "functionality_score": "All tools working correctly",
-    "performance_score": "Load time <2s, smooth interactions",
-    "user_satisfaction": "Intuitive and helpful interface",
-    "maintainability": "Clean, documented code",
-    "scalability": "Easy to add new tools and features"
-  }
+  ]
 }

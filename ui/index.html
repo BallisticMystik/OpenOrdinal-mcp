@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Open Ordinal MCP Server - Condor 80s CLI</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,16 +25,59 @@
             <h2 class="subtitle">CONDOR 80S PIXELATED CLI INTERFACE</h2>
             <div class="status-bar">
                 <span class="status online">ONLINE</span>
-                <span class="status tools">38+ TOOLS</span>
-                <span class="status categories">7 CATEGORIES</span>
+                <span class="status tools">97+ TOOLS</span>
+                <span class="status categories">11 CATEGORIES</span>
                 <span class="status ready">READY</span>
                 <button class="action-btn" onclick="mcpApp.showPreferences()" style="margin-left: 20px;">Preferences</button>
+                <button class="action-btn" onclick="mcpApp.showLayoutOptions()" style="margin-left: 10px;">Layout</button>
+                <button class="action-btn" onclick="mcpApp.toggleBitcoinPricePolling()" style="margin-left: 10px;">₿ Toggle Live Price</button>
             </div>
         </div>
     </header>
 
     <!-- Main Content Area -->
     <main class="main-content" id="main-content">
+        <!-- Terminal/Output Area - Right under header -->
+        <section class="terminal-section">
+            <div class="terminal-header">
+                <h3 class="terminal-title">TERMINAL OUTPUT</h3>
+                <div class="terminal-controls">
+                    <button class="action-btn" id="clearTerminal">Clear</button>
+                    <button class="action-btn" id="exportTerminal">Export</button>
+                </div>
+            </div>
+            
+            <div class="command-input-container">
+                <input type="text" class="command-input" id="commandInput" placeholder="Enter MCP command or click a tool above..." autocomplete="off">
+            </div>
+            
+            <div class="command-output" id="commandOutput">
+                <div class="output-line">
+                    <span class="timestamp">[12:34:56]</span>
+                    <span class="output-text">Welcome to Open Ordinal MCP Server!</span>
+                </div>
+                <div class="output-line">
+                    <span class="timestamp">[12:34:56]</span>
+                    <span class="output-text">58+ tools available across 9 categories</span>
+                </div>
+                <div class="output-line">
+                    <span class="timestamp">[12:34:56]</span>
+                    <span class="output-text">Type 'help' for available commands or click a tool above</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tool Parameters - Right below terminal -->
+        <section class="tool-parameters" id="toolParameters" style="display: none;">
+            <div class="parameter-header">
+                <h3 class="parameter-title">TOOL PARAMETERS</h3>
+                <button class="close-btn" id="closeParameters">&times;</button>
+            </div>
+            <div class="parameter-content" id="parameterContent">
+                <!-- Tool parameters will be displayed here -->
+            </div>
+        </section>
+
         <!-- Tool Categories Grid -->
         <section class="tool-categories" id="tool-menu">
             <div class="category smart-tools">
@@ -50,6 +96,7 @@
                     <button class="tool-btn" data-tool="write_file">Write File</button>
                     <button class="tool-btn" data-tool="list_directory">List Directory</button>
                     <button class="tool-btn" data-tool="grep_search">Grep Search</button>
+                    <button class="tool-btn" data-tool="split_large_file">Split File</button>
                 </div>
             </div>
 
@@ -60,6 +107,9 @@
                     <button class="tool-btn" data-tool="create_todo_list">Todo List</button>
                     <button class="tool-btn" data-tool="git_commit">Git Commit</button>
                     <button class="tool-btn" data-tool="process_image">Process Image</button>
+                    <button class="tool-btn" data-tool="combine_file_parts">Combine Parts</button>
+                    <button class="tool-btn" data-tool="analyze_ordinal_content">Analyze Content</button>
+                    <button class="tool-btn" data-tool="backup_ordinal_data">Backup Data</button>
                 </div>
             </div>
 
@@ -73,81 +123,186 @@
                 </div>
             </div>
 
-            <div class="category open-ordinals">
-                <h3 class="category-title">🔧 OPEN ORDINALS</h3>
+
+
+
+            <div class="category pixel-game">
+                <h3 class="category-title">⚔️ VIKING PAC-MAN GAME</h3>
                 <div class="tool-grid">
-                    <button class="tool-btn" data-tool="get_ordinal_metadata">Get Metadata</button>
-                    <button class="tool-btn" data-tool="create_ordinal_metadata">Create Metadata</button>
-                    <button class="tool-btn" data-tool="stitch_ordinals">Stitch Ordinals</button>
-                    <button class="tool-btn" data-tool="bootstrap_ordinal">Bootstrap</button>
+                    <button class="tool-btn" data-tool="start_viking_game">Start Game</button>
+                    <button class="tool-btn" data-tool="pause_viking_game">Pause Game</button>
+                    <button class="tool-btn" data-tool="reset_viking_game">Reset Game</button>
+                    <button class="tool-btn" data-tool="show_game_controls">Game Controls</button>
                 </div>
             </div>
 
-            <div class="category advanced-tools">
-                <h3 class="category-title">🛠️ ADVANCED</h3>
+            <!-- ASEPRITE MCP TOOLS -->
+            <div class="category aseprite-mcp-tools">
+                <h3 class="category-title">🎨 ASEPRITE MCP TOOLS</h3>
                 <div class="tool-grid">
-                    <button class="tool-btn" data-tool="split_large_file">Split File</button>
-                    <button class="tool-btn" data-tool="combine_file_parts">Combine Parts</button>
-                    <button class="tool-btn" data-tool="analyze_ordinal_content">Analyze Content</button>
-                    <button class="tool-btn" data-tool="backup_ordinal_data">Backup Data</button>
+                    <!-- Canvas Operations -->
+                    <button class="tool-btn" data-tool="create_canvas">Create Canvas</button>
+                    <button class="tool-btn" data-tool="add_frame">Add Frame</button>
+                    <button class="tool-btn" data-tool="add_layer">Add Layer</button>
+                    
+                    <!-- Drawing Tools -->
+                    <button class="tool-btn" data-tool="draw_pixels">Draw Pixels</button>
+                    <button class="tool-btn" data-tool="draw_rectangle">Draw Rectangle</button>
+                    <button class="tool-btn" data-tool="draw_circle">Draw Circle</button>
+                    <button class="tool-btn" data-tool="draw_line">Draw Line</button>
+                    <button class="tool-btn" data-tool="fill_area">Fill Area</button>
+                    
+                    <!-- Export & Scripts -->
+                    <button class="tool-btn" data-tool="export_sprite">Export Sprite</button>
+                    <button class="tool-btn" data-tool="execute_lua_script">Execute Lua</button>
                 </div>
             </div>
 
-            <div class="category game-sprites">
-                <h3 class="category-title">🎮 GAME SPRITES</h3>
+            <!-- PROMPT-TO-SPRITE TOOLS -->
+            <div class="category prompt-sprite-tools">
+                <h3 class="category-title">🤖 PROMPT-TO-SPRITE</h3>
                 <div class="tool-grid">
+                    <button class="tool-btn" data-tool="create_sprite_from_prompt">AI Sprite Creation</button>
+                    <button class="tool-btn" data-tool="create_viking_sprite">Tiny Vikings Creator</button>
+                    <button class="tool-btn" data-tool="generate_character_animation">Animation Creator</button>
+                    <button class="tool-btn" data-tool="batch_create_sprites">Batch Creator</button>
+                    <button class="tool-btn" data-tool="generate_sprite_sheet">Sprite Sheet Generator</button>
                     <button class="tool-btn" data-tool="load_ordinal_sprite">Load Sprite</button>
                     <button class="tool-btn" data-tool="validate_inscription_id">Validate ID</button>
                     <button class="tool-btn" data-tool="get_ordinal_assets">Get Assets</button>
                     <button class="tool-btn" data-tool="export_ordinal_asset">Export Asset</button>
                 </div>
             </div>
+
+            <div class="category openordinals-api">
+                <h3 class="category-title">🚀 OPENORDINALS API</h3>
+                <div class="tool-grid">
+                    <button class="tool-btn" data-tool="oo_get_assets">Get Assets</button>
+                    <button class="tool-btn" data-tool="oo_create_asset">Create Asset</button>
+                    <button class="tool-btn" data-tool="oo_update_asset">Update Asset</button>
+                    <button class="tool-btn" data-tool="oo_delete_asset">Delete Asset</button>
+                    <button class="tool-btn" data-tool="oo_get_traits">Get Traits</button>
+                    <button class="tool-btn" data-tool="oo_create_trait">Create Trait</button>
+                    <button class="tool-btn" data-tool="oo_get_compositions">Get Compositions</button>
+                    <button class="tool-btn" data-tool="oo_create_composition">Create Composition</button>
+                    <button class="tool-btn" data-tool="oo_get_variants">Get Variants</button>
+                    <button class="tool-btn" data-tool="oo_create_variant">Create Variant</button>
+                    <button class="tool-btn" data-tool="oo_get_collections">Get Collections</button>
+                    <button class="tool-btn" data-tool="oo_create_collection">Create Collection</button>
+                    <button class="tool-btn" data-tool="get_ordinal_metadata">Get Metadata</button>
+                    <button class="tool-btn" data-tool="create_ordinal_metadata">Create Metadata</button>
+                    <button class="tool-btn" data-tool="stitch_ordinals">Stitch Ordinals</button>
+                </div>
+            </div>
+
+            <div class="category bootstrap-tools">
+                <h3 class="category-title">⚡ BOOTSTRAP TOOLS</h3>
+                <div class="tool-grid">
+                    <button class="tool-btn" data-tool="oobs_bootstrap">Bootstrap</button>
+                    <button class="tool-btn" data-tool="oobs_bootstrap_mode_0">Mode 0</button>
+                    <button class="tool-btn" data-tool="oobs_bootstrap_mode_1">Mode 1</button>
+                    <button class="tool-btn" data-tool="oobs_bootstrap_mode_2">Mode 2</button>
+                    <button class="tool-btn" data-tool="oobs_bootstrap_mode_3">Mode 3</button>
+                    <button class="tool-btn" data-tool="oobs_bootstrap_mode_4">Mode 4</button>
+                    <button class="tool-btn" data-tool="oobs_load_resources">Load Resources</button>
+                    <button class="tool-btn" data-tool="oobs_load_modules">Load Modules</button>
+                    <button class="tool-btn" data-tool="oobs_get_bootstrap_modes">Get Modes</button>
+                </div>
+            </div>
+
+            <div class="category metadata-tools">
+                <h3 class="category-title">📊 METADATA TOOLS</h3>
+                <div class="tool-grid">
+                    <button class="tool-btn" data-tool="create_metadata">Create Metadata</button>
+                    <button class="tool-btn" data-tool="get_metadata">Get Metadata</button>
+                    <button class="tool-btn" data-tool="update_metadata">Update Metadata</button>
+                    <button class="tool-btn" data-tool="validate_metadata">Validate Metadata</button>
+                    <button class="tool-btn" data-tool="search_metadata">Search Metadata</button>
+                    <button class="tool-btn" data-tool="export_metadata">Export Metadata</button>
+                    <button class="tool-btn" data-tool="create_collection">Create Collection</button>
+                    <button class="tool-btn" data-tool="add_collection_item">Add Collection Item</button>
+                    <button class="tool-btn" data-tool="search_collection_items">Search Collection</button>
+                    <button class="tool-btn" data-tool="get_collection_stats">Collection Stats</button>
+                    <button class="tool-btn" data-tool="create_artist">Create Artist</button>
+                    <button class="tool-btn" data-tool="create_release">Create Release</button>
+                    <button class="tool-btn" data-tool="create_track">Create Track</button>
+                    <button class="tool-btn" data-tool="link_track_to_release">Link Track</button>
+                    <button class="tool-btn" data-tool="get_media_hierarchy">Media Hierarchy</button>
+                    <button class="tool-btn" data-tool="create_author">Create Author</button>
+                    <button class="tool-btn" data-tool="create_book">Create Book</button>
+                    <button class="tool-btn" data-tool="create_chapter">Create Chapter</button>
+                    <button class="tool-btn" data-tool="link_chapter_to_book">Link Chapter</button>
+                    <button class="tool-btn" data-tool="get_publishing_hierarchy">Publishing Hierarchy</button>
+                    <button class="tool-btn" data-tool="create_module">Create Module</button>
+                    <button class="tool-btn" data-tool="create_stitch">Create Stitch</button>
+                    <button class="tool-btn" data-tool="add_part_to_stitch">Add Part</button>
+                    <button class="tool-btn" data-tool="create_torrent">Create Torrent</button>
+                    <button class="tool-btn" data-tool="get_metadata_stats">Metadata Stats</button>
+                    <button class="tool-btn" data-tool="validate_all_metadata">Validate All</button>
+                    <button class="tool-btn" data-tool="export_all_metadata">Export All</button>
+                </div>
+            </div>
+
+            <div class="category bitcoin-price-tools">
+                <h3 class="category-title">₿ BITCOIN PRICE TOOLS</h3>
+                <div class="tool-grid">
+                    <button class="tool-btn" data-tool="get_bitcoin_price">Get Bitcoin Price</button>
+                    <button class="tool-btn" data-tool="get_bitcoin_multi_currency_prices">Multi-Currency Prices</button>
+                    <button class="tool-btn" data-tool="get_bitcoin_historical_data">Historical Data</button>
+                    <button class="tool-btn" data-tool="get_bitcoin_price_by_date_range">Price by Date Range</button>
+                    <button class="tool-btn" data-tool="get_global_crypto_market_data">Global Market Data</button>
+                    <button class="tool-btn" data-tool="check_bitcoin_price_alert">Price Alert</button>
+                    <button class="tool-btn" data-tool="get_bitcoin_market_summary">Market Summary</button>
+                </div>
+            </div>
         </section>
 
-        <!-- Command Interface -->
-        <section class="command-interface">
-            <div class="command-header">
-                <h3 class="command-title">COMMAND INTERFACE</h3>
-                <div class="command-status">
-                    <span class="status-indicator online"></span>
-                    <span class="status-text">MCP Server Connected</span>
-                </div>
-            </div>
-            
-            <div class="command-line">
-                <div class="prompt">
-                    <span class="prompt-text">CONDO@ORDINAL:~$</span>
-                    <span class="cursor blink">_</span>
-                </div>
-                <input type="text" class="command-input" id="commandInput" placeholder="Enter MCP command or click a tool above..." autocomplete="off">
-            </div>
-            
-            <div class="command-output" id="commandOutput">
-                <div class="output-line">
-                    <span class="timestamp">[12:34:56]</span>
-                    <span class="output-text">Welcome to Open Ordinal MCP Server!</span>
-                </div>
-                <div class="output-line">
-                    <span class="timestamp">[12:34:56]</span>
-                    <span class="output-text">38+ tools available across 7 categories</span>
-                </div>
-                <div class="output-line">
-                    <span class="timestamp">[12:34:56]</span>
-                    <span class="output-text">Type 'help' for available commands or click a tool above</span>
-                </div>
-            </div>
-        </section>
 
-        <!-- Tool Parameter Form -->
-        <section class="tool-parameters" id="toolParameters" style="display: none;">
-            <div class="parameter-header">
-                <h3 class="parameter-title">TOOL PARAMETERS</h3>
-                <button class="close-btn" id="closeParameters">&times;</button>
+        <!-- Layout Options Modal -->
+        <div id="layout-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>LAYOUT OPTIONS</h3>
+                    <button class="close-btn" onclick="mcpApp.hideLayoutOptions()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="layout-options">
+                        <div class="layout-option" onclick="mcpApp.setLayout('default')">
+                            <h4>Default Layout</h4>
+                            <p>Traditional side-by-side layout</p>
+                        </div>
+                        <div class="layout-option" onclick="mcpApp.setLayout('stacked')">
+                            <h4>Stacked Layout</h4>
+                            <p>Parameters above, terminal below</p>
+                        </div>
+                        <div class="layout-option" onclick="mcpApp.setLayout('floating')">
+                            <h4>Floating Panels</h4>
+                            <p>Movable and resizable panels</p>
+                        </div>
+                        <div class="layout-option" onclick="mcpApp.setLayout('compact')">
+                            <h4>Compact Layout</h4>
+                            <p>Minimal space usage</p>
+                        </div>
+                        <div class="layout-option" onclick="mcpApp.setLayout('wide')">
+                            <h4>Wide Layout</h4>
+                            <p>Full width terminal</p>
+                        </div>
+                    </div>
+                    <div class="layout-controls">
+                        <label>
+                            <input type="checkbox" id="enable-snapping" onchange="mcpApp.toggleSnapping()">
+                            Enable Panel Snapping
+                        </label>
+                        <label>
+                            <input type="checkbox" id="enable-resizing" onchange="mcpApp.toggleResizing()">
+                            Enable Panel Resizing
+                        </label>
+                    </div>
+                </div>
             </div>
-            <div class="parameter-content" id="parameterContent">
-                <!-- Dynamic parameter forms will be inserted here -->
-            </div>
-        </section>
+        </div>
+
+
 
         <!-- File Upload/Download Interface -->
         <section class="file-interface" id="fileInterface" style="display: none;">
@@ -178,45 +333,6 @@
             </div>
         </section>
 
-        <!-- Sprite Preview Interface -->
-        <section class="sprite-interface" id="spriteInterface" style="display: none;">
-            <div class="sprite-header">
-                <h3 class="sprite-title">SPRITE PREVIEW & GAME ASSETS</h3>
-                <button class="close-btn" id="closeSpriteInterface">&times;</button>
-            </div>
-            <div class="sprite-content">
-                <div class="sprite-preview-section">
-                    <h4>Sprite Preview</h4>
-                    <div class="sprite-canvas-container">
-                        <canvas id="spriteCanvas" width="256" height="256"></canvas>
-                        <div class="sprite-controls">
-                            <button class="action-btn" id="playAnimation">Play</button>
-                            <button class="action-btn" id="pauseAnimation">Pause</button>
-                            <button class="action-btn" id="resetAnimation">Reset</button>
-                        </div>
-                    </div>
-                    <div class="sprite-info">
-                        <div class="sprite-meta">
-                            <div class="meta-item"><strong>Name:</strong> <span id="spriteName">-</span></div>
-                            <div class="meta-item"><strong>Size:</strong> <span id="spriteSize">-</span></div>
-                            <div class="meta-item"><strong>Frames:</strong> <span id="spriteFrames">-</span></div>
-                            <div class="meta-item"><strong>Type:</strong> <span id="spriteType">-</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="sprite-management-section">
-                    <h4>Sprite Management</h4>
-                    <div class="sprite-list" id="spriteList">
-                        <!-- Sprites will be listed here -->
-                    </div>
-                    <div class="sprite-actions">
-                        <button class="action-btn" id="loadSprite">Load Sprite</button>
-                        <button class="action-btn" id="exportSprite">Export</button>
-                        <button class="action-btn" id="deleteSprite">Delete</button>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <!-- Ordinal Collection Browser -->
         <section class="collection-browser" id="collectionBrowser" style="display: none;">
@@ -245,46 +361,6 @@
             </div>
         </section>
 
-        <!-- Bitcoin Price Ticker -->
-        <section class="price-ticker" id="priceTicker">
-            <div class="ticker-header">
-                <h3 class="ticker-title">BITCOIN PRICE TICKER</h3>
-                <div class="ticker-status">
-                    <span class="status-indicator online"></span>
-                    <span class="status-text">Live Data</span>
-                </div>
-            </div>
-            <div class="ticker-content">
-                <div class="price-display">
-                    <div class="current-price">
-                        <span class="price-label">BTC/USD</span>
-                        <span class="price-value" id="btcPrice">$0.00</span>
-                        <span class="price-change" id="btcChange">+0.00%</span>
-                    </div>
-                    <div class="price-stats">
-                        <div class="stat-item">
-                            <span class="stat-label">24h High</span>
-                            <span class="stat-value" id="btcHigh">$0.00</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-label">24h Low</span>
-                            <span class="stat-value" id="btcLow">$0.00</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-label">24h Volume</span>
-                            <span class="stat-value" id="btcVolume">0 BTC</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-label">Market Cap</span>
-                            <span class="stat-value" id="btcMarketCap">$0.00</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="market-chart">
-                    <canvas id="priceChart" width="400" height="200"></canvas>
-                </div>
-            </div>
-        </section>
 
         <!-- Project Workspace Management -->
         <section class="workspace-manager" id="workspaceManager" style="display: none;">
@@ -350,7 +426,7 @@
                     </div>
                     <div class="tutorial-step" id="tutorialStep2" style="display: none;">
                         <h4>Step 2: Tool Categories</h4>
-                        <p>You have access to 38+ tools across 7 categories:</p>
+                        <p>You have access to 46+ tools across 8 categories:</p>
                         <ul>
                             <li>🧠 Smart Tools - AI-powered analysis</li>
                             <li>📁 File Tools - File management</li>
@@ -359,6 +435,7 @@
                             <li>🔧 Open Ordinals - Ordinal management</li>
                             <li>🛠️ Advanced - Advanced features</li>
                             <li>🎮 Game Sprites - Game asset management</li>
+                            <li>🎨 Aseprite Tools - Professional sprite creation</li>
                         </ul>
                         <div class="tutorial-actions">
                             <button class="action-btn" onclick="mcpApp.prevTutorialStep()">Previous</button>
@@ -379,7 +456,7 @@
                         <p>This interface includes several special features:</p>
                         <ul>
                             <li>📊 Bitcoin Price Ticker - Real-time market data</li>
-                            <li>🎮 Sprite Preview - Game asset management</li>
+                            <li>🎨 Aseprite Integration - Professional sprite creation</li>
                             <li>📁 File Management - Upload/download files</li>
                             <li>🗂️ Collection Browser - Browse ordinal collections</li>
                             <li>💼 Workspace Manager - Project management</li>
@@ -421,7 +498,64 @@
                 <!-- Tool results will be displayed here -->
             </div>
         </section>
+
+        <!-- Sprite Viewer Modal -->
+        <div class="sprite-viewer-modal" id="spriteViewerModal" style="display: none;">
+            <div class="viewer-header">
+                <h3>Sprite Viewer</h3>
+                <button class="close-btn" onclick="mcpApp.closeSpriteViewer()">&times;</button>
+            </div>
+            <div class="viewer-content">
+                <div class="sprite-canvas-container">
+                    <canvas id="spriteCanvas" width="512" height="512"></canvas>
+                </div>
+                <div class="animation-controls">
+                    <button onclick="mcpApp.playAnimation()">Play</button>
+                    <button onclick="mcpApp.pauseAnimation()">Pause</button>
+                    <button onclick="mcpApp.stopAnimation()">Stop</button>
+                    <input type="range" id="frameSlider" min="0" max="100" value="0">
+                    <span id="frameInfo">Frame 1 of 4</span>
+                </div>
+                <div class="viewer-options">
+                    <button onclick="mcpApp.zoomIn()">Zoom In</button>
+                    <button onclick="mcpApp.zoomOut()">Zoom Out</button>
+                    <button onclick="mcpApp.resetZoom()">Reset Zoom</button>
+                    <button onclick="mcpApp.exportSprite('png')">Export PNG</button>
+                    <button onclick="mcpApp.exportSprite('gif')">Export GIF</button>
+                </div>
+            </div>
+        </div>
     </main>
+
+    <!-- Viking Pac-Man Game Modal -->
+    <div class="sprite-viewer-modal" id="vikingGameModal" style="display: none;">
+        <div class="viewer-header">
+            <h3>⚔️ Viking Pac-Man Game</h3>
+            <button class="close-btn" onclick="mcpApp.closeVikingGame()">&times;</button>
+        </div>
+        <div class="viewer-content">
+            <div class="game-container">
+                <div class="game-info">
+                    <div class="score">Score: <span id="gameScore">0</span></div>
+                    <div class="lives">Lives: <span id="gameLives">3</span></div>
+                    <div class="level">Level: <span id="gameLevel">1</span></div>
+                </div>
+                <canvas id="vikingGameCanvas" width="640" height="480"></canvas>
+                <div class="game-controls">
+                    <div class="control-info">
+                        <p>🎮 Use Arrow Keys to move the Viking</p>
+                        <p>🪙 Collect coins to increase score</p>
+                        <p>🐦 Avoid the crow enemies!</p>
+                    </div>
+                    <div class="game-buttons">
+                        <button onclick="mcpApp.startVikingGame()">Start Game</button>
+                        <button onclick="mcpApp.pauseVikingGame()">Pause</button>
+                        <button onclick="mcpApp.resetVikingGame()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Preferences Panel -->
     <div class="preferences-panel" id="preferencesPanel">
@@ -494,7 +628,7 @@
         </div>
         
         <div class="preference-actions">
-            <button class="action-btn" onclick="mcpApp.savePreferences()">Save</button>
+            <button class="action-btn" onclick="mcpApp.savePreferencesFromUI()">Save</button>
             <button class="action-btn" onclick="mcpApp.resetPreferences()">Reset</button>
             <button class="action-btn" onclick="mcpApp.exportPreferences()">Export</button>
             <button class="action-btn" onclick="mcpApp.hidePreferences()">Close</button>
@@ -590,8 +724,8 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-stats">
-                <span class="stat">Tools: 38+</span>
-                <span class="stat">Categories: 7</span>
+                <span class="stat">Tools: 46+</span>
+                <span class="stat">Categories: 8</span>
                 <span class="stat">Status: Online</span>
             </div>
             <div class="footer-info">
@@ -610,7 +744,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="mcp-client.js"></script>
-    <script src="scripts.js"></script>
+    <script src="mcp-client.js?v=2"></script>
+    <script src="scripts.js?v=2"></script>
 </body>
 </html>

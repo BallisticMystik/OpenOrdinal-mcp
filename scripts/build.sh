@@ -8,7 +8,7 @@ bun install
 
 # Build TypeScript
 echo "🔨 Building TypeScript..."
-bun build index.ts --outdir dist
+bun build index.ts --outdir dist --target bun
 
 # Copy documentation
 echo "📚 Copying documentation..."

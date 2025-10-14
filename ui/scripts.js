@@ -142,38 +142,6 @@ class OpenOrdinalMCP {
                 ]
             },
             
-            // Open Ordinals
-            'get_ordinal_metadata': {
-                name: 'Get Metadata',
-                description: 'Get metadata for an ordinal inscription',
-                parameters: [
-                    { name: 'inscription_id', type: 'text', label: 'Inscription ID', required: true }
-                ]
-            },
-            'create_ordinal_metadata': {
-                name: 'Create Metadata',
-                description: 'Create structured metadata for an ordinal',
-                parameters: [
-                    { name: 'inscription_id', type: 'text', label: 'Inscription ID', required: true },
-                    { name: 'metadata', type: 'textarea', label: 'Metadata JSON', required: true }
-                ]
-            },
-            'stitch_ordinals': {
-                name: 'Stitch Ordinals',
-                description: 'Stitch multiple ordinal inscriptions together',
-                parameters: [
-                    { name: 'inscription_ids', type: 'textarea', label: 'Inscription IDs (one per line)', required: true },
-                    { name: 'output_format', type: 'select', label: 'Output Format', required: false, options: ['json', 'html', 'text'], default: 'json' }
-                ]
-            },
-            'bootstrap_ordinal': {
-                name: 'Bootstrap',
-                description: 'Bootstrap an ordinal application',
-                parameters: [
-                    { name: 'app_name', type: 'text', label: 'Application Name', required: true },
-                    { name: 'template', type: 'select', label: 'Template', required: false, options: ['basic', 'advanced', 'game'], default: 'basic' }
-                ]
-            },
             
             // Advanced Tools
             'split_large_file': {
@@ -244,6 +212,110 @@ class OpenOrdinalMCP {
                 ]
             },
             
+            // Aseprite Tools
+            'check_aseprite_availability': {
+                name: 'Check Aseprite',
+                description: 'Check if Aseprite is available and get version',
+                parameters: []
+            },
+            'get_aseprite_version': {
+                name: 'Aseprite Version',
+                description: 'Get the version of Aseprite',
+                parameters: []
+            },
+            'convert_sprite': {
+                name: 'Convert Sprite',
+                description: 'Convert sprite between formats using Aseprite',
+                parameters: [
+                    { name: 'input_path', type: 'text', label: 'Input File Path', required: true },
+                    { name: 'output_path', type: 'text', label: 'Output File Path', required: true },
+                    { name: 'output_format', type: 'select', label: 'Output Format', required: false, options: ['png', 'gif', 'json', 'aseprite'], default: 'png' }
+                ]
+            },
+            'get_sprite_info': {
+                name: 'Sprite Info',
+                description: 'Get information about a sprite file',
+                parameters: [
+                    { name: 'sprite_path', type: 'text', label: 'Sprite File Path', required: true }
+                ]
+            },
+            'create_sprite': {
+                name: 'Create Sprite',
+                description: 'Create a new sprite using Aseprite',
+                parameters: [
+                    { name: 'width', type: 'number', label: 'Width', required: true },
+                    { name: 'height', type: 'number', label: 'Height', required: true },
+                    { name: 'frames', type: 'number', label: 'Number of Frames', required: true },
+                    { name: 'output_path', type: 'text', label: 'Output Path', required: true }
+                ]
+            },
+            'generate_sprite_sheet': {
+                name: 'Sprite Sheet',
+                description: 'Generate a sprite sheet from animation',
+                parameters: [
+                    { name: 'input_path', type: 'text', label: 'Input Animation File', required: true },
+                    { name: 'output_path', type: 'text', label: 'Output Sprite Sheet', required: true },
+                    { name: 'width', type: 'number', label: 'Sheet Width', required: false },
+                    { name: 'height', type: 'number', label: 'Sheet Height', required: false }
+                ]
+            },
+            'create_viking_sprite': {
+                name: 'Create Viking',
+                description: 'Create a Tiny Vikings sprite with traits',
+                parameters: [
+                    { name: 'traits', type: 'textarea', label: 'Traits (JSON format)', required: true },
+                    { name: 'width', type: 'number', label: 'Width', required: false, default: 32 },
+                    { name: 'height', type: 'number', label: 'Height', required: false, default: 32 },
+                    { name: 'frames', type: 'number', label: 'Frames', required: false, default: 4 },
+                    { name: 'output_path', type: 'text', label: 'Output Path', required: false }
+                ]
+            },
+            'generate_character_animation': {
+                name: 'Character Animation',
+                description: 'Generate character animations',
+                parameters: [
+                    { name: 'sprite_path', type: 'text', label: 'Sprite File Path', required: true },
+                    { name: 'animation_type', type: 'select', label: 'Animation Type', required: true, options: ['idle', 'walk', 'attack', 'block', 'jump'] },
+                    { name: 'frame_count', type: 'number', label: 'Frame Count', required: false, default: 4 },
+                    { name: 'duration', type: 'number', label: 'Duration (ms)', required: false, default: 1000 }
+                ]
+            },
+            'preview_sprite_in_aseprite': {
+                name: 'Preview in Aseprite',
+                description: 'Open sprite in Aseprite for preview',
+                parameters: [
+                    { name: 'sprite_path', type: 'text', label: 'Sprite File Path', required: true }
+                ]
+            },
+            'batch_generate_vikings': {
+                name: 'Batch Vikings',
+                description: 'Generate multiple Viking sprites',
+                parameters: [
+                    { name: 'count', type: 'number', label: 'Number of Vikings', required: true },
+                    { name: 'trait_categories', type: 'text', label: 'Trait Categories (comma-separated)', required: false },
+                    { name: 'output_dir', type: 'text', label: 'Output Directory', required: false }
+                ]
+            },
+            'create_sprite_from_prompt': {
+                name: 'Create Sprite from Prompt',
+                description: 'Create a sprite from a text description/prompt using Aseprite',
+                parameters: [
+                    { name: 'description', type: 'textarea', label: 'Sprite Description', required: true, placeholder: 'Describe the sprite you want to create...' },
+                    { name: 'width', type: 'number', label: 'Width (pixels)', required: false, default: 32 },
+                    { name: 'height', type: 'number', label: 'Height (pixels)', required: false, default: 32 },
+                    { name: 'frames', type: 'number', label: 'Animation Frames', required: false, default: 4 }
+                ]
+            },
+            'create_sprite_preview': {
+                name: 'Web Preview',
+                description: 'Create a web preview of sprite',
+                parameters: [
+                    { name: 'sprite_path', type: 'text', label: 'Sprite File Path', required: true },
+                    { name: 'preview_size', type: 'number', label: 'Preview Size (pixels)', required: false, default: 64 },
+                    { name: 'show_animation', type: 'checkbox', label: 'Show Animation', required: false, default: true }
+                ]
+            },
+            
             // Additional Tools
             'create_ordinal_iframe': {
                 name: 'Create Iframe',
@@ -274,8 +346,531 @@ class OpenOrdinalMCP {
                 parameters: [
                     { name: 'inscription_id', type: 'text', label: 'Inscription ID', required: false }
                 ]
+            },
+            
+            // OpenOrdinals API Tools
+            'oo_get_assets': {
+                name: 'Get Assets',
+                description: 'Get all assets from OpenOrdinals API',
+                parameters: [
+                    { name: 'limit', type: 'number', label: 'Limit', required: false, default: 10 },
+                    { name: 'offset', type: 'number', label: 'Offset', required: false, default: 0 }
+                ]
+            },
+            'oo_create_asset': {
+                name: 'Create Asset',
+                description: 'Create a new asset',
+                parameters: [
+                    { name: 'name', type: 'text', label: 'Asset Name', required: true },
+                    { name: 'description', type: 'textarea', label: 'Description', required: false },
+                    { name: 'metadata', type: 'textarea', label: 'Metadata (JSON)', required: false }
+                ]
+            },
+            'oo_update_asset': {
+                name: 'Update Asset',
+                description: 'Update an existing asset',
+                parameters: [
+                    { name: 'asset_id', type: 'text', label: 'Asset ID', required: true },
+                    { name: 'name', type: 'text', label: 'Asset Name', required: false },
+                    { name: 'description', type: 'textarea', label: 'Description', required: false }
+                ]
+            },
+            'oo_delete_asset': {
+                name: 'Delete Asset',
+                description: 'Delete an asset',
+                parameters: [
+                    { name: 'asset_id', type: 'text', label: 'Asset ID', required: true }
+                ]
+            },
+            'oo_get_traits': {
+                name: 'Get Traits',
+                description: 'Get all traits',
+                parameters: [
+                    { name: 'asset_id', type: 'text', label: 'Asset ID', required: false },
+                    { name: 'limit', type: 'number', label: 'Limit', required: false, default: 10 }
+                ]
+            },
+            'oo_create_trait': {
+                name: 'Create Trait',
+                description: 'Create a new trait',
+                parameters: [
+                    { name: 'name', type: 'text', label: 'Trait Name', required: true },
+                    { name: 'value', type: 'text', label: 'Trait Value', required: true },
+                    { name: 'asset_id', type: 'text', label: 'Asset ID', required: true }
+                ]
+            },
+            'oo_get_compositions': {
+                name: 'Get Compositions',
+                description: 'Get all compositions',
+                parameters: [
+                    { name: 'limit', type: 'number', label: 'Limit', required: false, default: 10 }
+                ]
+            },
+            'oo_create_composition': {
+                name: 'Create Composition',
+                description: 'Create a new composition',
+                parameters: [
+                    { name: 'name', type: 'text', label: 'Composition Name', required: true },
+                    { name: 'description', type: 'textarea', label: 'Description', required: false }
+                ]
+            },
+            'oo_get_variants': {
+                name: 'Get Variants',
+                description: 'Get all variants',
+                parameters: [
+                    { name: 'composition_id', type: 'text', label: 'Composition ID', required: false },
+                    { name: 'limit', type: 'number', label: 'Limit', required: false, default: 10 }
+                ]
+            },
+            'oo_create_variant': {
+                name: 'Create Variant',
+                description: 'Create a new variant',
+                parameters: [
+                    { name: 'name', type: 'text', label: 'Variant Name', required: true },
+                    { name: 'composition_id', type: 'text', label: 'Composition ID', required: true }
+                ]
+            },
+            'oo_get_collections': {
+                name: 'Get Collections',
+                description: 'Get all collections',
+                parameters: [
+                    { name: 'limit', type: 'number', label: 'Limit', required: false, default: 10 }
+                ]
+            },
+            'oo_create_collection': {
+                name: 'Create Collection',
+                description: 'Create a new collection',
+                parameters: [
+                    { name: 'name', type: 'text', label: 'Collection Name', required: true },
+                    { name: 'description', type: 'textarea', label: 'Description', required: false }
+                ]
+            },
+            'get_ordinal_metadata': {
+                name: 'Get Metadata',
+                description: 'Get metadata for an ordinal inscription',
+                parameters: [
+                    { name: 'inscription_id', type: 'text', label: 'Inscription ID', required: true }
+                ]
+            },
+            'create_ordinal_metadata': {
+                name: 'Create Metadata',
+                description: 'Create structured metadata for an ordinal',
+                parameters: [
+                    { name: 'inscription_id', type: 'text', label: 'Inscription ID', required: true },
+                    { name: 'metadata', type: 'textarea', label: 'Metadata JSON', required: true }
+                ]
+            },
+            'stitch_ordinals': {
+                name: 'Stitch Ordinals',
+                description: 'Stitch multiple ordinal inscriptions together',
+                parameters: [
+                    { name: 'parts', type: 'textarea', label: 'Inscription IDs (one per line)', required: true },
+                    { name: 'contentType', type: 'select', label: 'Content Type', required: false, options: ['video/mp4', 'audio/mpeg', 'image/png'], default: 'video/mp4' }
+                ]
+            },
+            
+            // Bootstrap Tools
+            'oobs_bootstrap': {
+                name: 'Bootstrap',
+                description: 'Initialize OpenOrdinals Bootstrap',
+                parameters: [
+                    { name: 'options', type: 'textarea', label: 'Bootstrap Options (JSON)', required: true }
+                ]
+            },
+            'oobs_bootstrap_mode_0': {
+                name: 'Mode 0',
+                description: 'Bootstrap Mode 0 - Load by metadata',
+                parameters: [
+                    { name: 'inscription_id', type: 'text', label: 'Inscription ID', required: true }
+                ]
+            },
+            'oobs_bootstrap_mode_1': {
+                name: 'Mode 1',
+                description: 'Bootstrap Mode 1 - Load by inscription ID',
+                parameters: [
+                    { name: 'inscription_id', type: 'text', label: 'Inscription ID', required: true }
+                ]
+            },
+            'oobs_bootstrap_mode_2': {
+                name: 'Mode 2',
+                description: 'Bootstrap Mode 2 - Load by SAT and index',
+                parameters: [
+                    { name: 'sat', type: 'number', label: 'SAT Number', required: true },
+                    { name: 'index', type: 'number', label: 'Index', required: true }
+                ]
+            },
+            'oobs_bootstrap_mode_3': {
+                name: 'Mode 3',
+                description: 'Bootstrap Mode 3 - Load by SAT only',
+                parameters: [
+                    { name: 'sat', type: 'number', label: 'SAT Number', required: true }
+                ]
+            },
+            'oobs_bootstrap_mode_4': {
+                name: 'Mode 4',
+                description: 'Bootstrap Mode 4 - Load latest for SAT',
+                parameters: [
+                    { name: 'sat', type: 'number', label: 'SAT Number', required: true }
+                ]
+            },
+            'oobs_load_resources': {
+                name: 'Load Resources',
+                description: 'Load bootstrap resources',
+                parameters: [
+                    { name: 'resources', type: 'textarea', label: 'Resources (JSON)', required: true }
+                ]
+            },
+            'oobs_load_modules': {
+                name: 'Load Modules',
+                description: 'Load bootstrap modules',
+                parameters: [
+                    { name: 'modules', type: 'textarea', label: 'Modules (JSON)', required: true }
+                ]
+            },
+            'oobs_get_bootstrap_modes': {
+                name: 'Get Modes',
+                description: 'Get available bootstrap modes',
+                parameters: []
+            },
+            
+            // Bitcoin Price Tools
+            'get_bitcoin_price': {
+                name: 'Get Bitcoin Price',
+                description: 'Get current Bitcoin price data in specified currency',
+                parameters: [
+                    { name: 'currency', type: 'select', label: 'Currency', required: false, options: ['usd', 'eur', 'gbp', 'jpy', 'cad', 'aud'], default: 'usd' }
+                ]
+            },
+            'get_bitcoin_multi_currency_prices': {
+                name: 'Multi-Currency Prices',
+                description: 'Get Bitcoin prices in multiple currencies',
+                parameters: [
+                    { name: 'currencies', type: 'textarea', label: 'Currencies (one per line)', required: false, default: 'usd\neur\ngbp\njpy' }
+                ]
+            },
+            'get_bitcoin_historical_data': {
+                name: 'Historical Data',
+                description: 'Get historical Bitcoin price data',
+                parameters: [
+                    { name: 'days', type: 'number', label: 'Days (1-365)', required: false, default: 7 },
+                    { name: 'currency', type: 'select', label: 'Currency', required: false, options: ['usd', 'eur', 'gbp', 'jpy'], default: 'usd' }
+                ]
+            },
+            'get_bitcoin_price_by_date_range': {
+                name: 'Price by Date Range',
+                description: 'Get Bitcoin price data for specific date range',
+                parameters: [
+                    { name: 'from', type: 'date', label: 'Start Date', required: true },
+                    { name: 'to', type: 'date', label: 'End Date', required: true },
+                    { name: 'currency', type: 'select', label: 'Currency', required: false, options: ['usd', 'eur', 'gbp', 'jpy'], default: 'usd' }
+                ]
+            },
+            'get_global_crypto_market_data': {
+                name: 'Global Market Data',
+                description: 'Get global cryptocurrency market data',
+                parameters: []
+            },
+            'check_bitcoin_price_alert': {
+                name: 'Price Alert',
+                description: 'Check if Bitcoin price meets alert conditions',
+                parameters: [
+                    { name: 'targetPrice', type: 'number', label: 'Target Price', required: true },
+                    { name: 'currency', type: 'select', label: 'Currency', required: false, options: ['usd', 'eur', 'gbp', 'jpy'], default: 'usd' },
+                    { name: 'condition', type: 'select', label: 'Condition', required: false, options: ['above', 'below'], default: 'above' }
+                ]
+            },
+            'get_bitcoin_market_summary': {
+                name: 'Market Summary',
+                description: 'Get comprehensive Bitcoin market summary',
+                parameters: [
+                    { name: 'currency', type: 'select', label: 'Currency', required: false, options: ['usd', 'eur', 'gbp', 'jpy'], default: 'usd' },
+                    { name: 'includeHistorical', type: 'checkbox', label: 'Include Historical Data', required: false, default: false }
+                ]
+            },
+            
+            // Metadata Tools
+            'create_metadata': {
+                name: 'Create Metadata',
+                description: 'Create new metadata entry',
+                parameters: [
+                    { name: 'protocol', type: 'select', label: 'Protocol', required: true, options: ['common', 'static', 'bootstrap', 'organization', 'media', 'publishing', 'technical'] },
+                    { name: 'data', type: 'textarea', label: 'Metadata Data (JSON)', required: true },
+                    { name: 'namespace', type: 'text', label: 'Namespace', required: false }
+                ]
+            },
+            'get_metadata': {
+                name: 'Get Metadata',
+                description: 'Get metadata by ID',
+                parameters: [
+                    { name: 'id', type: 'text', label: 'Metadata ID', required: true }
+                ]
+            },
+            'update_metadata': {
+                name: 'Update Metadata',
+                description: 'Update existing metadata',
+                parameters: [
+                    { name: 'id', type: 'text', label: 'Metadata ID', required: true },
+                    { name: 'data', type: 'textarea', label: 'Updated Data (JSON)', required: true }
+                ]
+            },
+            'validate_metadata': {
+                name: 'Validate Metadata',
+                description: 'Validate metadata structure',
+                parameters: [
+                    { name: 'id', type: 'text', label: 'Metadata ID', required: true }
+                ]
+            },
+            'search_metadata': {
+                name: 'Search Metadata',
+                description: 'Search metadata by criteria',
+                parameters: [
+                    { name: 'query', type: 'text', label: 'Search Query', required: true },
+                    { name: 'protocol', type: 'select', label: 'Protocol Filter', required: false, options: ['common', 'static', 'bootstrap', 'organization', 'media', 'publishing', 'technical'] },
+                    { name: 'limit', type: 'number', label: 'Result Limit', required: false, default: 10 }
+                ]
+            },
+            'export_metadata': {
+                name: 'Export Metadata',
+                description: 'Export metadata to file',
+                parameters: [
+                    { name: 'id', type: 'text', label: 'Metadata ID', required: true },
+                    { name: 'format', type: 'select', label: 'Export Format', required: false, options: ['json', 'yaml', 'xml'], default: 'json' }
+                ]
+            },
+            'create_collection': {
+                name: 'Create Collection',
+                description: 'Create a new collection',
+                parameters: [
+                    { name: 'name', type: 'text', label: 'Collection Name', required: true },
+                    { name: 'description', type: 'textarea', label: 'Description', required: false },
+                    { name: 'attributes', type: 'textarea', label: 'Attributes (JSON)', required: false }
+                ]
+            },
+            'add_collection_item': {
+                name: 'Add Collection Item',
+                description: 'Add item to collection',
+                parameters: [
+                    { name: 'collection_id', type: 'text', label: 'Collection ID', required: true },
+                    { name: 'item_data', type: 'textarea', label: 'Item Data (JSON)', required: true }
+                ]
+            },
+            'search_collection_items': {
+                name: 'Search Collection',
+                description: 'Search items in collection',
+                parameters: [
+                    { name: 'collection_id', type: 'text', label: 'Collection ID', required: true },
+                    { name: 'query', type: 'text', label: 'Search Query', required: true },
+                    { name: 'limit', type: 'number', label: 'Result Limit', required: false, default: 10 }
+                ]
+            },
+            'get_collection_stats': {
+                name: 'Collection Stats',
+                description: 'Get collection statistics',
+                parameters: [
+                    { name: 'collection_id', type: 'text', label: 'Collection ID', required: true }
+                ]
+            },
+            'create_artist': {
+                name: 'Create Artist',
+                description: 'Create artist metadata',
+                parameters: [
+                    { name: 'name', type: 'text', label: 'Artist Name', required: true },
+                    { name: 'bio', type: 'textarea', label: 'Biography', required: false },
+                    { name: 'website', type: 'text', label: 'Website', required: false },
+                    { name: 'social_links', type: 'textarea', label: 'Social Links (JSON)', required: false }
+                ]
+            },
+            'create_release': {
+                name: 'Create Release',
+                description: 'Create release metadata',
+                parameters: [
+                    { name: 'title', type: 'text', label: 'Release Title', required: true },
+                    { name: 'artist_id', type: 'text', label: 'Artist ID', required: true },
+                    { name: 'release_date', type: 'date', label: 'Release Date', required: false },
+                    { name: 'description', type: 'textarea', label: 'Description', required: false }
+                ]
+            },
+            'create_track': {
+                name: 'Create Track',
+                description: 'Create track metadata',
+                parameters: [
+                    { name: 'title', type: 'text', label: 'Track Title', required: true },
+                    { name: 'artist_id', type: 'text', label: 'Artist ID', required: true },
+                    { name: 'duration', type: 'number', label: 'Duration (seconds)', required: false },
+                    { name: 'genre', type: 'text', label: 'Genre', required: false }
+                ]
+            },
+            'link_track_to_release': {
+                name: 'Link Track',
+                description: 'Link track to release',
+                parameters: [
+                    { name: 'track_id', type: 'text', label: 'Track ID', required: true },
+                    { name: 'release_id', type: 'text', label: 'Release ID', required: true }
+                ]
+            },
+            'get_media_hierarchy': {
+                name: 'Media Hierarchy',
+                description: 'Get media hierarchy structure',
+                parameters: [
+                    { name: 'root_id', type: 'text', label: 'Root ID', required: true },
+                    { name: 'depth', type: 'number', label: 'Max Depth', required: false, default: 3 }
+                ]
+            },
+            'create_author': {
+                name: 'Create Author',
+                description: 'Create author metadata',
+                parameters: [
+                    { name: 'name', type: 'text', label: 'Author Name', required: true },
+                    { name: 'bio', type: 'textarea', label: 'Biography', required: false },
+                    { name: 'website', type: 'text', label: 'Website', required: false }
+                ]
+            },
+            'create_book': {
+                name: 'Create Book',
+                description: 'Create book metadata',
+                parameters: [
+                    { name: 'title', type: 'text', label: 'Book Title', required: true },
+                    { name: 'author_id', type: 'text', label: 'Author ID', required: true },
+                    { name: 'isbn', type: 'text', label: 'ISBN', required: false },
+                    { name: 'publication_date', type: 'date', label: 'Publication Date', required: false }
+                ]
+            },
+            'create_chapter': {
+                name: 'Create Chapter',
+                description: 'Create chapter metadata',
+                parameters: [
+                    { name: 'title', type: 'text', label: 'Chapter Title', required: true },
+                    { name: 'book_id', type: 'text', label: 'Book ID', required: true },
+                    { name: 'chapter_number', type: 'number', label: 'Chapter Number', required: false },
+                    { name: 'content', type: 'textarea', label: 'Chapter Content', required: false }
+                ]
+            },
+            'link_chapter_to_book': {
+                name: 'Link Chapter',
+                description: 'Link chapter to book',
+                parameters: [
+                    { name: 'chapter_id', type: 'text', label: 'Chapter ID', required: true },
+                    { name: 'book_id', type: 'text', label: 'Book ID', required: true }
+                ]
+            },
+            'get_publishing_hierarchy': {
+                name: 'Publishing Hierarchy',
+                description: 'Get publishing hierarchy structure',
+                parameters: [
+                    { name: 'root_id', type: 'text', label: 'Root ID', required: true },
+                    { name: 'depth', type: 'number', label: 'Max Depth', required: false, default: 3 }
+                ]
+            },
+            'create_module': {
+                name: 'Create Module',
+                description: 'Create technical module metadata',
+                parameters: [
+                    { name: 'name', type: 'text', label: 'Module Name', required: true },
+                    { name: 'version', type: 'text', label: 'Version', required: true },
+                    { name: 'description', type: 'textarea', label: 'Description', required: false },
+                    { name: 'dependencies', type: 'textarea', label: 'Dependencies (JSON)', required: false }
+                ]
+            },
+            'create_stitch': {
+                name: 'Create Stitch',
+                description: 'Create stitch metadata',
+                parameters: [
+                    { name: 'name', type: 'text', label: 'Stitch Name', required: true },
+                    { name: 'parts', type: 'textarea', label: 'Parts (JSON)', required: true },
+                    { name: 'content_type', type: 'text', label: 'Content Type', required: false }
+                ]
+            },
+            'add_part_to_stitch': {
+                name: 'Add Part',
+                description: 'Add part to stitch',
+                parameters: [
+                    { name: 'stitch_id', type: 'text', label: 'Stitch ID', required: true },
+                    { name: 'part_data', type: 'textarea', label: 'Part Data (JSON)', required: true }
+                ]
+            },
+            'create_torrent': {
+                name: 'Create Torrent',
+                description: 'Create torrent metadata',
+                parameters: [
+                    { name: 'name', type: 'text', label: 'Torrent Name', required: true },
+                    { name: 'info_hash', type: 'text', label: 'Info Hash', required: true },
+                    { name: 'file_count', type: 'number', label: 'File Count', required: false },
+                    { name: 'total_size', type: 'number', label: 'Total Size (bytes)', required: false }
+                ]
+            },
+            'get_metadata_stats': {
+                name: 'Metadata Stats',
+                description: 'Get metadata statistics',
+                parameters: [
+                    { name: 'protocol', type: 'select', label: 'Protocol Filter', required: false, options: ['common', 'static', 'bootstrap', 'organization', 'media', 'publishing', 'technical'] }
+                ]
+            },
+            'validate_all_metadata': {
+                name: 'Validate All',
+                description: 'Validate all metadata entries',
+                parameters: [
+                    { name: 'protocol', type: 'select', label: 'Protocol Filter', required: false, options: ['common', 'static', 'bootstrap', 'organization', 'media', 'publishing', 'technical'] }
+                ]
+            },
+            'export_all_metadata': {
+                name: 'Export All',
+                description: 'Export all metadata',
+                parameters: [
+                    { name: 'format', type: 'select', label: 'Export Format', required: false, options: ['json', 'yaml', 'xml', 'csv'], default: 'json' },
+                    { name: 'protocol', type: 'select', label: 'Protocol Filter', required: false, options: ['common', 'static', 'bootstrap', 'organization', 'media', 'publishing', 'technical'] }
+                ]
             }
         };
+        
+        // Layout system
+        this.currentLayout = 'default';
+        this.snappingEnabled = true;
+        this.resizingEnabled = true;
+        this.draggedPanel = null;
+        this.snapZones = [];
+        
+        // Pagination system
+        this.toolsPerPage = 9;
+        this.currentPage = {};
+        this.totalPages = {};
+        
+        // Performance monitoring
+        this.toolExecutionTimes = [];
+        this.performanceMetrics = {
+            fps: 0,
+            memoryUsage: 0,
+            toolSuccessRate: 100,
+            networkSuccessRate: 100
+        };
+        this.performanceData = {
+            startTime: Date.now(),
+            memoryUsage: [],
+            renderTimes: [],
+            toolExecutionTimes: [],
+            networkRequests: [],
+            errors: [],
+            userInteractions: [],
+            totalInteractions: 0,
+            totalErrors: 0
+        };
+        
+        // Bitcoin price polling
+        this.bitcoinPricePolling = {
+            enabled: true,
+            interval: 30000, // 30 seconds (reduced from 3s to avoid rate limits)
+            currentPrice: null,
+            priceHistory: [],
+            lastUpdate: null,
+            pollingInterval: null,
+            currency: 'usd',
+            retryCount: 0,
+            maxRetries: 3,
+            backoffDelay: 60000 // 1 minute backoff on rate limit
+        };
+        
+        // Sprite viewer
+        this.spriteViewer = null;
+        this.currentSprite = null;
         
         this.init();
     }
@@ -284,14 +879,16 @@ class OpenOrdinalMCP {
         this.setupEventListeners();
         this.setupCommandInput();
         this.setupToolButtons();
+        this.loadLayoutPreferences();
         this.setupParameterForms();
+        this.setupToolPagination();
         this.setupResultDisplay();
         this.setupLoadingOverlay();
         this.setupMCPClient();
         this.setupFileManagement();
-        this.setupSpriteManagement();
+        this.initSpriteViewer();
         this.setupCollectionBrowser();
-        this.setupBitcoinTicker();
+        this.setupBitcoinPricePolling();
         this.setupWorkspaceManager();
         this.setupTutorials();
         this.setupExportImport();
@@ -486,6 +1083,119 @@ class OpenOrdinalMCP {
         } else {
             this.addOutputLine('MCP Client not available - using simulation mode');
         }
+        
+        // Initialize sprite player
+        this.setupSpritePlayer();
+    }
+    
+    setupSpritePlayer() {
+        this.spritePlayer = {
+            canvas: null,
+            ctx: null,
+            currentSprite: null,
+            animation: null,
+            isPlaying: false,
+            frameIndex: 0,
+            frameCount: 0,
+            frameDuration: 100, // ms per frame
+            
+            init: (canvasId = 'spriteCanvas') => {
+                this.spritePlayer.canvas = document.getElementById(canvasId);
+                if (!this.spritePlayer.canvas) {
+                    // Create canvas if it doesn't exist
+                    const canvas = document.createElement('canvas');
+                    canvas.id = canvasId;
+                    canvas.width = 256;
+                    canvas.height = 256;
+                    canvas.style.border = '2px solid #00ff00';
+                    canvas.style.backgroundColor = '#000';
+                    document.body.appendChild(canvas);
+                    this.spritePlayer.canvas = canvas;
+                }
+                this.spritePlayer.ctx = this.spritePlayer.canvas.getContext('2d');
+            },
+            
+            loadSprite: (spriteData) => {
+                this.spritePlayer.currentSprite = spriteData;
+                this.spritePlayer.frameCount = spriteData.frames || 1;
+                this.spritePlayer.frameIndex = 0;
+                this.spritePlayer.drawCurrentFrame();
+            },
+            
+            drawCurrentFrame: () => {
+                if (!this.spritePlayer.ctx || !this.spritePlayer.currentSprite) return;
+                
+                const ctx = this.spritePlayer.ctx;
+                const canvas = this.spritePlayer.canvas;
+                const sprite = this.spritePlayer.currentSprite;
+                
+                // Clear canvas
+                ctx.fillStyle = '#000';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Check if sprite has valid pixel data
+                if (!sprite.pixels || sprite.pixels.length === 0) {
+                    // Draw fallback
+                    ctx.fillStyle = '#00ff00';
+                    ctx.font = '16px monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`Sprite Frame ${this.spritePlayer.frameIndex + 1}`, canvas.width / 2, canvas.height / 2);
+                    ctx.fillText(`Playing: ${sprite.name || 'Unknown'}`, canvas.width / 2, canvas.height / 2 + 20);
+                    return;
+                }
+                
+                // Draw actual sprite data if available
+                if (sprite.pixels && sprite.pixels.length > 0) {
+                    const centerX = canvas.width / 2;
+                    const centerY = canvas.height / 2;
+                    const scale = 8; // Scale up the sprite
+                    
+                    // Filter pixels for current frame
+                    const currentFramePixels = sprite.pixels.filter(pixel => 
+                        pixel.frame === this.spritePlayer.frameIndex || pixel.frame === undefined
+                    );
+                    
+                    // Draw each pixel
+                    currentFramePixels.forEach(pixel => {
+                        ctx.fillStyle = pixel.color || '#FF0000';
+                        const x = centerX + (pixel.x - sprite.width/2) * scale;
+                        const y = centerY + (pixel.y - sprite.height/2) * scale;
+                        ctx.fillRect(x, y, scale, scale);
+                    });
+                } else {
+                    // Fallback: draw a simple representation
+                    ctx.fillStyle = '#00ff00';
+                    ctx.font = '16px monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`Sprite Frame ${this.spritePlayer.frameIndex + 1}`, canvas.width / 2, canvas.height / 2);
+                    ctx.fillText(`Playing: ${sprite.name || 'Unknown'}`, canvas.width / 2, canvas.height / 2 + 20);
+                }
+            },
+            
+            play: () => {
+                if (this.spritePlayer.isPlaying) return;
+                
+                this.spritePlayer.isPlaying = true;
+                this.spritePlayer.animation = setInterval(() => {
+                    this.spritePlayer.frameIndex = (this.spritePlayer.frameIndex + 1) % this.spritePlayer.frameCount;
+                    this.drawCurrentFrame();
+                }, this.spritePlayer.frameDuration);
+            },
+            
+            pause: () => {
+                this.spritePlayer.isPlaying = false;
+                if (this.spritePlayer.animation) {
+                    clearInterval(this.spritePlayer.animation);
+                    this.spritePlayer.animation = null;
+                }
+            },
+            
+            stop: () => {
+                this.spritePlayer.pause();
+                this.spritePlayer.frameIndex = 0;
+                this.drawCurrentFrame();
+            }
+        };
     }
     
     setupStatusMonitoring() {
@@ -498,7 +1208,7 @@ class OpenOrdinalMCP {
         this.setupToolExecutionMonitoring();
         
         // Monitor system performance
-        this.setupPerformanceMonitoring();
+        this.setupBasicPerformanceMonitoring();
     }
     
     updateServerStatus() {
@@ -557,14 +1267,15 @@ class OpenOrdinalMCP {
         };
     }
     
-    setupPerformanceMonitoring() {
+    setupBasicPerformanceMonitoring() {
         // Monitor system performance
         setInterval(() => {
             this.checkSystemPerformance();
-        }, 30000); // Check every 30 seconds
+        }, 60000); // Check every 60 seconds - reduced frequency
     }
     
     checkSystemPerformance() {
+        try {
         const memoryUsage = performance.memory ? {
             used: Math.round(performance.memory.usedJSHeapSize / 1024 / 1024),
             total: Math.round(performance.memory.totalJSHeapSize / 1024 / 1024),
@@ -576,11 +1287,14 @@ class OpenOrdinalMCP {
         }
         
         // Check for long-running operations
-        if (this.toolExecutionTimes.length > 0) {
+            if (this.toolExecutionTimes && this.toolExecutionTimes.length > 0) {
             const avgExecutionTime = this.toolExecutionTimes.reduce((a, b) => a + b, 0) / this.toolExecutionTimes.length;
             if (avgExecutionTime > 5000) {
                 this.addOutputLine(`Warning: Slow tool execution (avg: ${Math.round(avgExecutionTime)}ms)`);
             }
+            }
+        } catch (error) {
+            console.warn('Performance monitoring error:', error);
         }
     }
     
@@ -819,10 +1533,43 @@ class OpenOrdinalMCP {
         try {
             let result;
             
-            if (this.mcpClient && this.mcpClient.isServerConnected()) {
+            // Handle game tools locally
+            if (this.currentTool === 'start_viking_game') {
+                this.showVikingGame();
+                result = { success: true, result: 'Viking game started!' };
+            } else if (this.currentTool === 'pause_viking_game') {
+                this.pauseVikingGame();
+                result = { success: true, result: 'Game paused!' };
+            } else if (this.currentTool === 'reset_viking_game') {
+                this.resetVikingGame();
+                result = { success: true, result: 'Game reset!' };
+            } else if (this.currentTool === 'show_game_controls') {
+                this.showGameControls();
+                result = { success: true, result: 'Game controls displayed!' };
+            } else if (this.mcpClient && this.mcpClient.isServerConnected()) {
                 // Execute tool via MCP server
                 result = await this.mcpClient.executeTool(this.currentTool, parameters);
                 this.addOutputLine(`Tool executed via MCP server`);
+
+                // Auto-open sprite viewer for sprite tools
+                const spriteTools = new Set([
+                    'create_sprite_from_prompt',
+                    'create_viking_sprite',
+                    'generate_character_animation'
+                ]);
+                if (spriteTools.has(this.currentTool)) {
+                    const width = Number(parameters.width) || 32;
+                    const height = Number(parameters.height) || 32;
+                    const frames = Number(parameters.frames) || Number(parameters.frame_count) || 4;
+                    const spriteData = {
+                        filename: (result && result.result && result.result.output) || 'generated.aseprite',
+                        width,
+                        height,
+                        frames,
+                        data: ''
+                    };
+                    this.showSpriteViewer(spriteData);
+                }
             } else {
                 // Simulate tool execution
                 await new Promise(resolve => setTimeout(resolve, 2000));
@@ -872,6 +1619,25 @@ class OpenOrdinalMCP {
         
         if (result.success) {
             resultHTML += `<pre class="result-content success">${this.formatResult(result.result)}</pre>`;
+            
+            // Add sprite player for sprite creation tools
+            if (toolName === 'create_sprite_from_prompt' || toolName === 'create_viking_sprite') {
+                // Store sprite data in a global variable to avoid JSON in HTML
+                const spriteData = result.sprite || {name: 'Sprite', frames: 4, pixels: []};
+                window.currentSpriteData = spriteData;
+                
+                resultHTML += `<div class="sprite-player-section">`;
+                resultHTML += `<h4>Sprite Player:</h4>`;
+                resultHTML += `<div class="sprite-player-controls">`;
+                resultHTML += `<button class="action-btn" onclick="mcpApp.loadAndPlaySprite(window.currentSpriteData);">Play Sprite</button>`;
+                resultHTML += `<button class="action-btn" onclick="mcpApp.spritePlayer.pause();">Pause</button>`;
+                resultHTML += `<button class="action-btn" onclick="mcpApp.spritePlayer.stop();">Stop</button>`;
+                resultHTML += `</div>`;
+                resultHTML += `<div class="sprite-player-info">`;
+                resultHTML += `<p>Click "Play Sprite" to preview your sprite animation in the canvas below!</p>`;
+                resultHTML += `</div>`;
+                resultHTML += `</div>`;
+            }
         } else {
             resultHTML += `<pre class="result-content error">${this.formatError(result.error)}</pre>`;
         }
@@ -1508,178 +2274,6 @@ class OpenOrdinalMCP {
         }
     }
     
-    setupBitcoinTicker() {
-        this.bitcoinData = {
-            price: 0,
-            change: 0,
-            high: 0,
-            low: 0,
-            volume: 0,
-            marketCap: 0
-        };
-        
-        this.priceHistory = [];
-        this.chartCanvas = null;
-        this.chartCtx = null;
-        
-        this.setupPriceChart();
-        this.startPriceUpdates();
-    }
-    
-    setupPriceChart() {
-        this.chartCanvas = document.getElementById('priceChart');
-        if (this.chartCanvas) {
-            this.chartCtx = this.chartCanvas.getContext('2d');
-            this.chartCtx.imageSmoothingEnabled = false;
-        }
-    }
-    
-    startPriceUpdates() {
-        // Simulate real-time price updates
-        this.updateBitcoinPrice();
-        setInterval(() => {
-            this.updateBitcoinPrice();
-        }, 5000); // Update every 5 seconds
-    }
-    
-    updateBitcoinPrice() {
-        // Simulate price data (in real implementation, this would fetch from an API)
-        const basePrice = 45000;
-        const randomChange = (Math.random() - 0.5) * 1000;
-        const newPrice = basePrice + randomChange;
-        
-        this.bitcoinData = {
-            price: newPrice,
-            change: ((newPrice - basePrice) / basePrice) * 100,
-            high: newPrice + Math.random() * 500,
-            low: newPrice - Math.random() * 500,
-            volume: Math.random() * 1000000,
-            marketCap: newPrice * 21000000
-        };
-        
-        this.priceHistory.push(newPrice);
-        if (this.priceHistory.length > 50) {
-            this.priceHistory.shift();
-        }
-        
-        this.updatePriceDisplay();
-        this.updatePriceChart();
-    }
-    
-    updatePriceDisplay() {
-        const priceElement = document.getElementById('btcPrice');
-        const changeElement = document.getElementById('btcChange');
-        const highElement = document.getElementById('btcHigh');
-        const lowElement = document.getElementById('btcLow');
-        const volumeElement = document.getElementById('btcVolume');
-        const marketCapElement = document.getElementById('btcMarketCap');
-        
-        if (priceElement) {
-            priceElement.textContent = `$${this.bitcoinData.price.toLocaleString()}`;
-        }
-        
-        if (changeElement) {
-            const change = this.bitcoinData.change;
-            changeElement.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
-            changeElement.className = `price-change ${change >= 0 ? 'positive' : 'negative'}`;
-        }
-        
-        if (highElement) {
-            highElement.textContent = `$${this.bitcoinData.high.toLocaleString()}`;
-        }
-        
-        if (lowElement) {
-            lowElement.textContent = `$${this.bitcoinData.low.toLocaleString()}`;
-        }
-        
-        if (volumeElement) {
-            volumeElement.textContent = `${this.bitcoinData.volume.toLocaleString()} BTC`;
-        }
-        
-        if (marketCapElement) {
-            marketCapElement.textContent = `$${(this.bitcoinData.marketCap / 1e12).toFixed(2)}T`;
-        }
-    }
-    
-    updatePriceChart() {
-        if (!this.chartCtx || this.priceHistory.length < 2) return;
-        
-        const canvas = this.chartCanvas;
-        const ctx = this.chartCtx;
-        
-        // Clear canvas
-        ctx.fillStyle = '#000';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        // Draw grid
-        this.drawChartGrid();
-        
-        // Draw price line
-        this.drawPriceLine();
-    }
-    
-    drawChartGrid() {
-        const ctx = this.chartCtx;
-        const canvas = this.chartCanvas;
-        
-        ctx.strokeStyle = '#008800';
-        ctx.lineWidth = 1;
-        
-        // Draw vertical lines
-        for (let x = 0; x <= canvas.width; x += 40) {
-            ctx.beginPath();
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, canvas.height);
-            ctx.stroke();
-        }
-        
-        // Draw horizontal lines
-        for (let y = 0; y <= canvas.height; y += 40) {
-            ctx.beginPath();
-            ctx.moveTo(0, y);
-            ctx.lineTo(canvas.width, y);
-            ctx.stroke();
-        }
-    }
-    
-    drawPriceLine() {
-        const ctx = this.chartCtx;
-        const canvas = this.chartCanvas;
-        
-        if (this.priceHistory.length < 2) return;
-        
-        const minPrice = Math.min(...this.priceHistory);
-        const maxPrice = Math.max(...this.priceHistory);
-        const priceRange = maxPrice - minPrice;
-        
-        ctx.strokeStyle = '#00ff00';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        
-        this.priceHistory.forEach((price, index) => {
-            const x = (index / (this.priceHistory.length - 1)) * canvas.width;
-            const y = canvas.height - ((price - minPrice) / priceRange) * canvas.height;
-            
-            if (index === 0) {
-                ctx.moveTo(x, y);
-            } else {
-                ctx.lineTo(x, y);
-            }
-        });
-        
-        ctx.stroke();
-        
-        // Draw price points
-        ctx.fillStyle = '#00ff00';
-        this.priceHistory.forEach((price, index) => {
-            const x = (index / (this.priceHistory.length - 1)) * canvas.width;
-            const y = canvas.height - ((price - minPrice) / priceRange) * canvas.height;
-            
-            ctx.beginPath();
-            ctx.arc(x, y, 2, 0, 2 * Math.PI);
-            ctx.fill();
-        });
-    }
     
     setupWorkspaceManager() {
         this.projects = [];
@@ -2416,7 +3010,6 @@ class OpenOrdinalMCP {
             'Ctrl+F': () => this.focusFileInterface(),
             'Ctrl+S': () => this.focusSpriteInterface(),
             'Ctrl+C': () => this.focusCollectionBrowser(),
-            'Ctrl+B': () => this.focusBitcoinTicker(),
             'Ctrl+W': () => this.focusWorkspaceManager(),
             'Ctrl+E': () => this.exportConfiguration(),
             'Ctrl+I': () => this.importConfiguration(),
@@ -2636,7 +3229,6 @@ class OpenOrdinalMCP {
         this.addOutputLine('Ctrl+F: File interface');
         this.addOutputLine('Ctrl+S: Sprite interface');
         this.addOutputLine('Ctrl+C: Collection browser');
-        this.addOutputLine('Ctrl+B: Bitcoin ticker');
         this.addOutputLine('Ctrl+W: Workspace manager');
         this.addOutputLine('Ctrl+E: Export configuration');
         this.addOutputLine('Ctrl+I: Import configuration');
@@ -2670,10 +3262,6 @@ class OpenOrdinalMCP {
         this.announceToScreenReader('Collection browser opened');
     }
     
-    focusBitcoinTicker() {
-        this.showBitcoinTicker();
-        this.announceToScreenReader('Bitcoin ticker opened');
-    }
     
     focusWorkspaceManager() {
         this.showWorkspaceManager();
@@ -2701,7 +3289,6 @@ class OpenOrdinalMCP {
         this.hideFileInterface();
         this.hideSpriteInterface();
         this.hideCollectionBrowser();
-        this.hideBitcoinTicker();
         this.hideWorkspaceManager();
         this.hideTutorial();
         this.announceToScreenReader('All interfaces hidden');
@@ -2952,6 +3539,9 @@ class OpenOrdinalMCP {
         document.body.className = document.body.className.replace(/theme-\w+/g, '');
         document.body.classList.add(`theme-${this.preferences.theme}`);
         
+        // Show theme change notification
+        this.addOutputLine(`Theme applied: ${this.preferences.theme}`);
+        
         // Apply font size
         document.documentElement.style.fontSize = this.getFontSizeValue(this.preferences.fontSize);
         
@@ -3000,6 +3590,33 @@ class OpenOrdinalMCP {
             this.preferences[e.detail.key] = e.detail.value;
             this.applyPreferences();
             this.savePreferences();
+        });
+        
+        // Set up theme dropdown listener
+        const themeSelect = document.getElementById('theme');
+        if (themeSelect) {
+            themeSelect.addEventListener('change', (e) => {
+                this.updatePreference('theme', e.target.value);
+            });
+        }
+        
+        // Set up font size dropdown listener
+        const fontSizeSelect = document.getElementById('fontSize');
+        if (fontSizeSelect) {
+            fontSizeSelect.addEventListener('change', (e) => {
+                this.updatePreference('fontSize', e.target.value);
+            });
+        }
+        
+        // Set up checkbox listeners
+        const checkboxes = ['darkMode', 'highContrast', 'autoSave', 'notifications', 'animations', 'reducedMotion', 'tooltips', 'keyboardShortcuts', 'accessibility'];
+        checkboxes.forEach(id => {
+            const checkbox = document.getElementById(id);
+            if (checkbox) {
+                checkbox.addEventListener('change', (e) => {
+                    this.updatePreference(id, e.target.checked);
+                });
+            }
         });
     }
     
@@ -3116,19 +3733,17 @@ class OpenOrdinalMCP {
         });
     }
     
-    savePreferences() {
-        const prefs = this.getPreferences();
-        
+    savePreferencesFromUI() {
         // Save theme
         const themeSelect = document.getElementById('theme');
         if (themeSelect) {
-            this.updatePreference('theme', themeSelect.value);
+            this.preferences.theme = themeSelect.value;
         }
         
         // Save font size
         const fontSizeSelect = document.getElementById('fontSize');
         if (fontSizeSelect) {
-            this.updatePreference('fontSize', fontSizeSelect.value);
+            this.preferences.fontSize = fontSizeSelect.value;
         }
         
         // Save checkboxes
@@ -3136,10 +3751,19 @@ class OpenOrdinalMCP {
         checkboxes.forEach(id => {
             const checkbox = document.getElementById(id);
             if (checkbox) {
-                this.updatePreference(id, checkbox.checked);
+                this.preferences[id] = checkbox.checked;
             }
         });
         
+        // Save sound preference
+        const soundCheckbox = document.getElementById('sound');
+        if (soundCheckbox) {
+            this.preferences.sound = soundCheckbox.checked;
+        }
+        
+        // Apply and save
+        this.applyPreferences();
+        this.savePreferences();
         this.hidePreferences();
     }
     
@@ -3222,7 +3846,6 @@ class OpenOrdinalMCP {
                         <li><strong>Ctrl+F:</strong> File interface</li>
                         <li><strong>Ctrl+S:</strong> Sprite interface</li>
                         <li><strong>Ctrl+C:</strong> Collection browser</li>
-                        <li><strong>Ctrl+B:</strong> Bitcoin ticker</li>
                         <li><strong>Ctrl+W:</strong> Workspace manager</li>
                     </ul>
                     <h4>Function Keys:</h4>
@@ -3607,7 +4230,7 @@ class OpenOrdinalMCP {
                 }
                 
                 // Check for low FPS
-                if (fps < 30) {
+                if (fps < 15) {
                     this.showNotification('Low frame rate detected', 'warning');
                 }
                 
@@ -3785,10 +4408,10 @@ class OpenOrdinalMCP {
     }
     
     setupPerformanceReporting() {
-        // Report performance data every 30 seconds
+        // Report performance data every 2 minutes
         setInterval(() => {
             this.reportPerformanceData();
-        }, 30000);
+        }, 120000);
         
         // Report on page unload
         window.addEventListener('beforeunload', () => {
@@ -3810,7 +4433,7 @@ class OpenOrdinalMCP {
         }
         
         // Send to server if available
-        if (this.mcpClient && this.mcpClient.isConnected()) {
+        if (this.mcpClient && this.mcpClient.isConnected) {
             this.mcpClient.executeTool('log_performance', { report: report });
         }
     }
@@ -3864,28 +4487,28 @@ class OpenOrdinalMCP {
     }
     
     calculateAverageToolExecutionTime() {
-        if (this.performanceData.toolExecutionTimes.length === 0) return 0;
+        if (!this.performanceData || !this.performanceData.toolExecutionTimes || this.performanceData.toolExecutionTimes.length === 0) return 0;
         
         const total = this.performanceData.toolExecutionTimes.reduce((sum, entry) => sum + entry.executionTime, 0);
         return Math.round(total / this.performanceData.toolExecutionTimes.length);
     }
     
     calculateAverageNetworkRequestTime() {
-        if (this.performanceData.networkRequests.length === 0) return 0;
+        if (!this.performanceData || !this.performanceData.networkRequests || this.performanceData.networkRequests.length === 0) return 0;
         
         const total = this.performanceData.networkRequests.reduce((sum, entry) => sum + entry.duration, 0);
         return Math.round(total / this.performanceData.networkRequests.length);
     }
     
     calculateToolSuccessRate() {
-        if (this.performanceData.toolExecutionTimes.length === 0) return 100;
+        if (!this.performanceData || !this.performanceData.toolExecutionTimes || this.performanceData.toolExecutionTimes.length === 0) return 100;
         
         const successful = this.performanceData.toolExecutionTimes.filter(entry => entry.success).length;
         return Math.round((successful / this.performanceData.toolExecutionTimes.length) * 100);
     }
     
     calculateNetworkSuccessRate() {
-        if (this.performanceData.networkRequests.length === 0) return 100;
+        if (!this.performanceData || !this.performanceData.networkRequests || this.performanceData.networkRequests.length === 0) return 100;
         
         const successful = this.performanceData.networkRequests.filter(entry => entry.success).length;
         return Math.round((successful / this.performanceData.networkRequests.length) * 100);
@@ -3951,6 +4574,21 @@ class OpenOrdinalMCP {
         window.addEventListener('scroll', this.throttledScroll);
     }
     
+    handleScroll() {
+        // Handle scroll events for performance optimization
+        // Update scroll position indicators if needed
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        // Update any scroll-dependent UI elements
+        this.updateScrollIndicators(scrollTop);
+    }
+    
+    updateScrollIndicators(scrollTop) {
+        // Update scroll position indicators
+        // This is a placeholder for scroll-dependent UI updates
+        // Add specific scroll handling logic here if needed
+    }
+    
     setupDOMOptimization() {
         // Use document fragments for batch DOM operations
         this.documentFragment = document.createDocumentFragment();
@@ -3959,7 +4597,7 @@ class OpenOrdinalMCP {
         this.batchDOMUpdates = [];
         this.batchUpdateInterval = setInterval(() => {
             this.flushDOMUpdates();
-        }, 16); // ~60fps
+        }, 33); // ~30fps - reduced frequency to prevent overhead
     }
     
     setupMemoryCleanup() {
@@ -4032,7 +4670,7 @@ class OpenOrdinalMCP {
             this.performanceData.renderTimes = this.performanceData.renderTimes.slice(-25);
         }
         
-        if (this.performanceData.toolExecutionTimes.length > 50) {
+        if (this.performanceData.toolExecutionTimes && this.performanceData.toolExecutionTimes.length > 50) {
             this.performanceData.toolExecutionTimes = this.performanceData.toolExecutionTimes.slice(-25);
         }
         
@@ -4224,10 +4862,10 @@ class OpenOrdinalMCP {
         if (fpsValue) {
             fpsValue.textContent = metrics.fps;
             fpsValue.className = 'performance-value';
-            if (metrics.fps < 30) {
+            if (metrics.fps < 20) {
                 fpsValue.classList.add('warning');
             }
-            if (metrics.fps < 15) {
+            if (metrics.fps < 10) {
                 fpsValue.classList.add('error');
             }
         }
@@ -4249,7 +4887,7 @@ class OpenOrdinalMCP {
         // Update Tools
         const toolsValue = document.getElementById('toolsValue');
         if (toolsValue) {
-            toolsValue.textContent = this.performanceData.toolExecutionTimes.length;
+            toolsValue.textContent = this.performanceData.toolExecutionTimes ? this.performanceData.toolExecutionTimes.length : 0;
         }
         
         // Update Network
@@ -4366,6 +5004,1171 @@ class OpenOrdinalMCP {
             URL.revokeObjectURL(url);
             this.addOutputLine('Result exported to file!');
         }
+    }
+    
+    // Layout System Methods
+    showLayoutOptions() {
+        const modal = document.getElementById('layout-modal');
+        if (modal) {
+            modal.style.display = 'block';
+        }
+    }
+    
+    hideLayoutOptions() {
+        const modal = document.getElementById('layout-modal');
+        if (modal) {
+            modal.style.display = 'none';
+        }
+    }
+    
+    setLayout(layoutType) {
+        this.currentLayout = layoutType;
+        this.applyLayout();
+        this.hideLayoutOptions();
+        this.addOutputLine(`Layout changed to: ${layoutType}`);
+    }
+    
+    applyLayout() {
+        const commandInterface = document.getElementById('command-interface');
+        if (!commandInterface) return;
+        
+        // Remove existing layout classes
+        commandInterface.classList.remove('layout-default', 'layout-stacked', 'layout-floating', 'layout-compact', 'layout-wide');
+        
+        // Add new layout class
+        commandInterface.classList.add(`layout-${this.currentLayout}`);
+        
+        // Show layout indicator
+        this.showLayoutIndicator();
+        
+        // Setup floating panels if needed
+        if (this.currentLayout === 'floating') {
+            this.setupFloatingPanels();
+        }
+        
+        // Save layout preference
+        localStorage.setItem('mcp-layout', this.currentLayout);
+    }
+    
+    setupFloatingPanels() {
+        // Create floating panel containers
+        const commandInterface = document.getElementById('command-interface');
+        
+        // Create parameter panel
+        let paramPanel = document.getElementById('parameter-panel');
+        if (!paramPanel) {
+            paramPanel = document.createElement('div');
+            paramPanel.id = 'parameter-panel';
+            paramPanel.className = 'parameter-panel draggable';
+            paramPanel.innerHTML = `
+                <div class="panel-header">
+                    <h4>Parameters</h4>
+                    <div class="panel-controls">
+                        <button onclick="mcpApp.minimizePanel('parameter')">-</button>
+                        <button onclick="mcpApp.maximizePanel('parameter')">+</button>
+                        <button onclick="mcpApp.closePanel('parameter')">×</button>
+                    </div>
+                </div>
+                <div class="panel-content" id="parameter-content"></div>
+            `;
+            commandInterface.appendChild(paramPanel);
+        }
+        
+        // Create terminal panel
+        let terminalPanel = document.getElementById('terminal-panel');
+        if (!terminalPanel) {
+            terminalPanel = document.createElement('div');
+            terminalPanel.id = 'terminal-panel';
+            terminalPanel.className = 'terminal-panel draggable';
+            terminalPanel.innerHTML = `
+                <div class="panel-header">
+                    <h4>Terminal</h4>
+                    <div class="panel-controls">
+                        <button onclick="mcpApp.minimizePanel('terminal')">-</button>
+                        <button onclick="mcpApp.maximizePanel('terminal')">+</button>
+                        <button onclick="mcpApp.closePanel('terminal')">×</button>
+                    </div>
+                </div>
+                <div class="panel-content" id="terminal-content"></div>
+            `;
+            commandInterface.appendChild(terminalPanel);
+        }
+        
+        // Setup drag and drop
+        this.setupDragAndDrop();
+        
+        // Setup resize handles
+        if (this.resizingEnabled) {
+            this.setupResizeHandles();
+        }
+    }
+    
+    setupDragAndDrop() {
+        const panels = document.querySelectorAll('.draggable');
+        
+        panels.forEach(panel => {
+            const header = panel.querySelector('.panel-header');
+            if (!header) return;
+            
+            header.addEventListener('mousedown', (e) => {
+                this.startDrag(panel, e);
+            });
+        });
+    }
+    
+    startDrag(panel, e) {
+        this.draggedPanel = panel;
+        panel.classList.add('dragging');
+        
+        const rect = panel.getBoundingClientRect();
+        const offsetX = e.clientX - rect.left;
+        const offsetY = e.clientY - rect.top;
+        
+        const handleMouseMove = (e) => {
+            if (this.draggedPanel) {
+                const x = e.clientX - offsetX;
+                const y = e.clientY - offsetY;
+                
+                panel.style.left = `${x}px`;
+                panel.style.top = `${y}px`;
+                
+                // Check for snap zones
+                if (this.snappingEnabled) {
+                    this.checkSnapZones(panel, x, y);
+                }
+            }
+        };
+        
+        const handleMouseUp = () => {
+            if (this.draggedPanel) {
+                panel.classList.remove('dragging');
+                this.draggedPanel = null;
+                this.hideSnapZones();
+            }
+            
+            document.removeEventListener('mousemove', handleMouseMove);
+            document.removeEventListener('mouseup', handleMouseUp);
+        };
+        
+        document.addEventListener('mousemove', handleMouseMove);
+        document.addEventListener('mouseup', handleMouseUp);
+    }
+    
+    checkSnapZones(panel, x, y) {
+        const snapThreshold = 20;
+        const viewport = {
+            width: window.innerWidth,
+            height: window.innerHeight
+        };
+        
+        // Check edges
+        if (x < snapThreshold) {
+            this.showSnapZone('left');
+        } else if (x > viewport.width - panel.offsetWidth - snapThreshold) {
+            this.showSnapZone('right');
+        } else if (y < snapThreshold) {
+            this.showSnapZone('top');
+        } else if (y > viewport.height - panel.offsetHeight - snapThreshold) {
+            this.showSnapZone('bottom');
+        } else {
+            this.hideSnapZones();
+        }
+    }
+    
+    showSnapZone(position) {
+        this.hideSnapZones();
+        
+        const snapZone = document.createElement('div');
+        snapZone.className = `snap-zone ${position} active`;
+        document.body.appendChild(snapZone);
+        
+        this.snapZones.push(snapZone);
+    }
+    
+    hideSnapZones() {
+        this.snapZones.forEach(zone => zone.remove());
+        this.snapZones = [];
+    }
+    
+    setupResizeHandles() {
+        const panels = document.querySelectorAll('.draggable');
+        
+        panels.forEach(panel => {
+            // Add resize handles
+            const rightHandle = document.createElement('div');
+            rightHandle.className = 'resize-handle right';
+            panel.appendChild(rightHandle);
+            
+            const bottomHandle = document.createElement('div');
+            bottomHandle.className = 'resize-handle bottom';
+            panel.appendChild(bottomHandle);
+            
+            const cornerHandle = document.createElement('div');
+            cornerHandle.className = 'resize-handle corner';
+            panel.appendChild(cornerHandle);
+            
+            // Add resize functionality
+            this.addResizeFunctionality(panel, rightHandle, 'horizontal');
+            this.addResizeFunctionality(panel, bottomHandle, 'vertical');
+            this.addResizeFunctionality(panel, cornerHandle, 'both');
+        });
+    }
+    
+    addResizeFunctionality(panel, handle, direction) {
+        handle.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            
+            const startX = e.clientX;
+            const startY = e.clientY;
+            const startWidth = panel.offsetWidth;
+            const startHeight = panel.offsetHeight;
+            
+            const handleMouseMove = (e) => {
+                const deltaX = e.clientX - startX;
+                const deltaY = e.clientY - startY;
+                
+                if (direction === 'horizontal' || direction === 'both') {
+                    panel.style.width = `${startWidth + deltaX}px`;
+                }
+                
+                if (direction === 'vertical' || direction === 'both') {
+                    panel.style.height = `${startHeight + deltaY}px`;
+                }
+            };
+            
+            const handleMouseUp = () => {
+                document.removeEventListener('mousemove', handleMouseMove);
+                document.removeEventListener('mouseup', handleMouseUp);
+            };
+            
+            document.addEventListener('mousemove', handleMouseMove);
+            document.addEventListener('mouseup', handleMouseUp);
+        });
+    }
+    
+    toggleSnapping() {
+        this.snappingEnabled = !this.snappingEnabled;
+        localStorage.setItem('mcp-snapping', this.snappingEnabled);
+        this.addOutputLine(`Panel snapping: ${this.snappingEnabled ? 'enabled' : 'disabled'}`);
+    }
+    
+    toggleResizing() {
+        this.resizingEnabled = !this.resizingEnabled;
+        localStorage.setItem('mcp-resizing', this.resizingEnabled);
+        
+        if (this.resizingEnabled) {
+            this.setupResizeHandles();
+        } else {
+            document.querySelectorAll('.resize-handle').forEach(handle => handle.remove());
+        }
+        
+        this.addOutputLine(`Panel resizing: ${this.resizingEnabled ? 'enabled' : 'disabled'}`);
+    }
+    
+    showLayoutIndicator() {
+        let indicator = document.getElementById('layout-indicator');
+        if (!indicator) {
+            indicator = document.createElement('div');
+            indicator.id = 'layout-indicator';
+            indicator.className = 'layout-indicator';
+            document.body.appendChild(indicator);
+        }
+        
+        indicator.textContent = `Layout: ${this.currentLayout.toUpperCase()}`;
+        indicator.style.display = 'block';
+        
+        // Hide after 3 seconds
+        setTimeout(() => {
+            indicator.style.display = 'none';
+        }, 3000);
+    }
+    
+    minimizePanel(panelType) {
+        const panel = document.getElementById(`${panelType}-panel`);
+        if (panel) {
+            const content = panel.querySelector('.panel-content');
+            if (content) {
+                content.style.display = content.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+    }
+    
+    maximizePanel(panelType) {
+        const panel = document.getElementById(`${panelType}-panel`);
+        if (panel) {
+            panel.style.width = '80vw';
+            panel.style.height = '80vh';
+            panel.style.left = '10vw';
+            panel.style.top = '10vh';
+        }
+    }
+    
+    closePanel(panelType) {
+        const panel = document.getElementById(`${panelType}-panel`);
+        if (panel) {
+            panel.style.display = 'none';
+        }
+    }
+    
+    toggleLayout() {
+        const layouts = ['default', 'stacked', 'floating', 'compact', 'wide'];
+        const currentIndex = layouts.indexOf(this.currentLayout);
+        const nextIndex = (currentIndex + 1) % layouts.length;
+        this.setLayout(layouts[nextIndex]);
+    }
+    
+    loadLayoutPreferences() {
+        const savedLayout = localStorage.getItem('mcp-layout');
+        const savedSnapping = localStorage.getItem('mcp-snapping');
+        const savedResizing = localStorage.getItem('mcp-resizing');
+        
+        if (savedLayout) {
+            this.currentLayout = savedLayout;
+        }
+        
+        if (savedSnapping !== null) {
+            this.snappingEnabled = savedSnapping === 'true';
+        }
+        
+        if (savedResizing !== null) {
+            this.resizingEnabled = savedResizing === 'true';
+        }
+        
+        // Apply saved layout
+        this.applyLayout();
+    }
+    
+    // Pagination Methods
+    setupToolPagination() {
+        const categories = document.querySelectorAll('.category');
+        
+        categories.forEach(category => {
+            const categoryId = category.className.split(' ')[1]; // Get category class like 'smart-tools'
+            const toolGrid = category.querySelector('.tool-grid');
+            const tools = toolGrid.querySelectorAll('.tool-btn');
+            
+            if (tools.length > this.toolsPerPage) {
+                this.totalPages[categoryId] = Math.ceil(tools.length / this.toolsPerPage);
+                this.currentPage[categoryId] = 1;
+                
+                // Create pagination controls
+                this.createPaginationControls(category, categoryId);
+                
+                // Show first page
+                this.showToolPage(categoryId, 1);
+            }
+        });
+    }
+    
+    createPaginationControls(category, categoryId) {
+        const paginationDiv = document.createElement('div');
+        paginationDiv.className = 'category-pagination';
+        paginationDiv.innerHTML = `
+            <div class="category-nav">
+                <button class="category-nav-btn" onclick="mcpApp.previousToolPage('${categoryId}')" id="prev-${categoryId}">‹</button>
+                <button class="category-nav-btn" onclick="mcpApp.nextToolPage('${categoryId}')" id="next-${categoryId}">›</button>
+            </div>
+            <div class="category-info" id="page-info-${categoryId}">Page 1 of ${this.totalPages[categoryId]}</div>
+        `;
+        
+        category.appendChild(paginationDiv);
+    }
+    
+    showToolPage(categoryId, page) {
+        const category = document.querySelector(`.${categoryId}`);
+        if (!category) return;
+        
+        const toolGrid = category.querySelector('.tool-grid');
+        const tools = toolGrid.querySelectorAll('.tool-btn');
+        const totalPages = this.totalPages[categoryId];
+        
+        if (page < 1 || page > totalPages) return;
+        
+        this.currentPage[categoryId] = page;
+        
+        // Hide all tools
+        tools.forEach(tool => {
+            tool.style.display = 'none';
+        });
+        
+        // Show tools for current page
+        const startIndex = (page - 1) * this.toolsPerPage;
+        const endIndex = Math.min(startIndex + this.toolsPerPage, tools.length);
+        
+        for (let i = startIndex; i < endIndex; i++) {
+            if (tools[i]) {
+                tools[i].style.display = 'block';
+            }
+        }
+        
+        // Update pagination controls
+        this.updatePaginationControls(categoryId);
+    }
+    
+    updatePaginationControls(categoryId) {
+        const prevBtn = document.getElementById(`prev-${categoryId}`);
+        const nextBtn = document.getElementById(`next-${categoryId}`);
+        const pageInfo = document.getElementById(`page-info-${categoryId}`);
+        
+        if (prevBtn) {
+            prevBtn.disabled = this.currentPage[categoryId] <= 1;
+        }
+        
+        if (nextBtn) {
+            nextBtn.disabled = this.currentPage[categoryId] >= this.totalPages[categoryId];
+        }
+        
+        if (pageInfo) {
+            pageInfo.textContent = `Page ${this.currentPage[categoryId]} of ${this.totalPages[categoryId]}`;
+        }
+    }
+    
+    previousToolPage(categoryId) {
+        if (this.currentPage[categoryId] > 1) {
+            this.showToolPage(categoryId, this.currentPage[categoryId] - 1);
+        }
+    }
+    
+    nextToolPage(categoryId) {
+        if (this.currentPage[categoryId] < this.totalPages[categoryId]) {
+            this.showToolPage(categoryId, this.currentPage[categoryId] + 1);
+        }
+    }
+    
+    goToToolPage(categoryId, page) {
+        this.showToolPage(categoryId, page);
+    }
+    
+    // Bitcoin Price Polling Methods
+    setupBitcoinPricePolling() {
+        if (this.bitcoinPricePolling.enabled) {
+            this.startBitcoinPricePolling();
+        }
+    }
+    
+    startBitcoinPricePolling() {
+        // Initial price fetch
+        this.fetchBitcoinPrice();
+        
+        // Set up polling interval
+        this.bitcoinPricePolling.pollingInterval = setInterval(() => {
+            this.fetchBitcoinPrice();
+        }, this.bitcoinPricePolling.interval);
+        
+        console.log('🔄 Bitcoin price polling started (every 3 seconds)');
+    }
+    
+    stopBitcoinPricePolling() {
+        if (this.bitcoinPricePolling.pollingInterval) {
+            clearInterval(this.bitcoinPricePolling.pollingInterval);
+            this.bitcoinPricePolling.pollingInterval = null;
+            console.log('⏹️ Bitcoin price polling stopped');
+        }
+    }
+    
+    async fetchBitcoinPrice() {
+        try {
+            const response = await fetch('http://localhost:3001/mcp', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    method: 'tools/call',
+                    params: {
+                        name: 'get_bitcoin_price',
+                        arguments: {
+                            currency: this.bitcoinPricePolling.currency
+                        }
+                    }
+                })
+            });
+            
+            const data = await response.json();
+            
+            // Parse the response - it comes as content array with text
+            if (data.content && data.content[0] && data.content[0].text) {
+                try {
+                    const textContent = data.content[0].text;
+                    const jsonMatch = textContent.match(/\{[\s\S]*\}/);
+                    if (jsonMatch) {
+                        const parsedData = JSON.parse(jsonMatch[0]);
+                        
+                        if (parsedData.success && parsedData.data) {
+                            const priceData = parsedData.data;
+                            this.bitcoinPricePolling.currentPrice = priceData;
+                            this.bitcoinPricePolling.lastUpdate = new Date();
+                            this.bitcoinPricePolling.retryCount = 0; // Reset retry count on success
+                            
+                            // Add to price history (keep last 100 entries)
+                            this.bitcoinPricePolling.priceHistory.push({
+                                price: priceData.price,
+                                timestamp: Date.now(),
+                                change24h: priceData.changePercentage24h
+                            });
+                            
+                            if (this.bitcoinPricePolling.priceHistory.length > 100) {
+                                this.bitcoinPricePolling.priceHistory.shift();
+                            }
+                            
+                            // Update UI
+                            this.updateBitcoinPriceDisplay();
+                            
+                            // Log price update
+                            console.log(`₿ Bitcoin: $${priceData.price.toLocaleString()} (${priceData.changePercentage24h >= 0 ? '+' : ''}${priceData.changePercentage24h.toFixed(2)}%)`);
+                        } else if (parsedData.error && parsedData.error.includes('429')) {
+                            // Handle rate limiting
+                            console.warn('⚠️ Bitcoin API rate limit hit. Backing off...');
+                            this.handleRateLimit();
+                        } else {
+                            console.warn('Bitcoin price API error:', parsedData.error);
+                        }
+                    }
+                } catch (parseError) {
+                    console.warn('Failed to parse Bitcoin price response:', parseError);
+                }
+            }
+        } catch (error) {
+            console.warn('Bitcoin price fetch failed:', error);
+            this.bitcoinPricePolling.retryCount++;
+            
+            if (this.bitcoinPricePolling.retryCount >= this.bitcoinPricePolling.maxRetries) {
+                console.warn('Max retries reached for Bitcoin price. Stopping polling temporarily.');
+                this.stopBitcoinPricePolling();
+                // Restart after backoff delay
+                setTimeout(() => {
+                    this.bitcoinPricePolling.retryCount = 0;
+                    this.startBitcoinPricePolling();
+                }, this.bitcoinPricePolling.backoffDelay);
+            }
+        }
+    }
+    
+    handleRateLimit() {
+        console.log('🔄 Rate limit detected. Implementing backoff strategy...');
+        this.stopBitcoinPricePolling();
+        
+        // Show rate limit message in UI
+        this.addOutputLine('⚠️ Bitcoin API rate limit reached. Pausing updates for 1 minute...');
+        
+        // Restart after backoff delay
+        setTimeout(() => {
+            console.log('🔄 Resuming Bitcoin price polling after backoff...');
+            this.addOutputLine('🔄 Resuming Bitcoin price updates...');
+            this.startBitcoinPricePolling();
+        }, this.bitcoinPricePolling.backoffDelay);
+    }
+    
+    updateBitcoinPriceDisplay() {
+        const price = this.bitcoinPricePolling.currentPrice;
+        if (!price) {
+            // Show cached price if available
+            this.showCachedPrice();
+            return;
+        }
+        
+        // Update price ticker if it exists
+        const priceElement = document.getElementById('bitcoin-current-price');
+        if (priceElement) {
+            priceElement.textContent = `$${price.price.toLocaleString()}`;
+        }
+        
+        // Update price change indicator
+        const changeElement = document.getElementById('bitcoin-price-change');
+        if (changeElement) {
+            const change = price.changePercentage24h;
+            changeElement.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+            changeElement.className = change >= 0 ? 'price-change positive' : 'price-change negative';
+        }
+        
+        // Update market cap
+        const marketCapElement = document.getElementById('bitcoin-market-cap');
+        if (marketCapElement) {
+            marketCapElement.textContent = `$${(price.marketCap / 1e9).toFixed(1)}B`;
+        }
+        
+        // Update volume
+        const volumeElement = document.getElementById('bitcoin-volume');
+        if (volumeElement) {
+            volumeElement.textContent = `$${(price.volume24h / 1e6).toFixed(1)}M`;
+        }
+        
+        // Update last update time
+        const lastUpdateElement = document.getElementById('bitcoin-last-update');
+        if (lastUpdateElement) {
+            lastUpdateElement.textContent = this.bitcoinPricePolling.lastUpdate.toLocaleTimeString();
+        }
+    }
+    
+    showCachedPrice() {
+        // Show the most recent cached price if available
+        if (this.bitcoinPricePolling.priceHistory.length > 0) {
+            const latestPrice = this.bitcoinPricePolling.priceHistory[this.bitcoinPricePolling.priceHistory.length - 1];
+            
+            const priceElement = document.getElementById('bitcoin-current-price');
+            if (priceElement) {
+                priceElement.textContent = `$${latestPrice.price.toLocaleString()} (cached)`;
+                priceElement.style.color = '#ffaa00'; // Orange for cached data
+            }
+            
+            const changeElement = document.getElementById('bitcoin-price-change');
+            if (changeElement) {
+                const change = latestPrice.change24h;
+                changeElement.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(2)}% (cached)`;
+                changeElement.className = change >= 0 ? 'price-change positive' : 'price-change negative';
+            }
+            
+            const lastUpdateElement = document.getElementById('bitcoin-last-update');
+            if (lastUpdateElement) {
+                const cacheTime = new Date(latestPrice.timestamp);
+                lastUpdateElement.textContent = `Cached: ${cacheTime.toLocaleTimeString()}`;
+            }
+        } else {
+            // Show loading state
+            const priceElement = document.getElementById('bitcoin-current-price');
+            if (priceElement) {
+                priceElement.textContent = 'Loading...';
+                priceElement.style.color = '#00ff00';
+            }
+        }
+    }
+    
+    toggleBitcoinPricePolling() {
+        this.bitcoinPricePolling.enabled = !this.bitcoinPricePolling.enabled;
+        
+        if (this.bitcoinPricePolling.enabled) {
+            this.startBitcoinPricePolling();
+            this.addOutputLine('🔄 Bitcoin price polling enabled');
+        } else {
+            this.stopBitcoinPricePolling();
+            this.addOutputLine('⏹️ Bitcoin price polling disabled');
+        }
+    }
+    
+    setBitcoinPriceCurrency(currency) {
+        this.bitcoinPricePolling.currency = currency;
+        this.addOutputLine(`💰 Bitcoin price currency changed to ${currency.toUpperCase()}`);
+        this.fetchBitcoinPrice(); // Fetch immediately with new currency
+    }
+    
+    getBitcoinPriceHistory() {
+        return this.bitcoinPricePolling.priceHistory;
+    }
+    
+    getCurrentBitcoinPrice() {
+        return this.bitcoinPricePolling.currentPrice;
+    }
+    
+    // Sprite Viewer Methods
+    initSpriteViewer() {
+        const canvas = document.getElementById('spriteCanvas');
+        if (canvas) {
+            this.spriteViewer = {
+                canvas: canvas,
+                ctx: canvas.getContext('2d'),
+                currentFrame: 0,
+                isPlaying: false,
+                zoom: 1,
+                panX: 0,
+                panY: 0
+            };
+            
+            // Initialize frame slider
+            const frameSlider = document.getElementById('frameSlider');
+            if (frameSlider) {
+                frameSlider.addEventListener('input', (e) => {
+                    if (this.spriteViewer && this.currentSprite) {
+                        this.spriteViewer.currentFrame = parseInt(e.target.value);
+                        this.loadSpriteInViewer(this.currentSprite);
+                    }
+                });
+            }
+        }
+    }
+    
+    showSpriteViewer(spriteData) {
+        const modal = document.getElementById('spriteViewerModal');
+        if (modal) {
+            modal.style.display = 'flex';
+            this.currentSprite = spriteData;
+            this.loadSpriteInViewer(spriteData);
+        }
+    }
+    
+    closeSpriteViewer() {
+        const modal = document.getElementById('spriteViewerModal');
+        if (modal) {
+            modal.style.display = 'none';
+            this.currentSprite = null;
+        }
+    }
+    
+    loadSpriteInViewer(spriteData) {
+        if (!this.spriteViewer) return;
+        
+        // Clear canvas
+        this.spriteViewer.ctx.clearRect(0, 0, this.spriteViewer.canvas.width, this.spriteViewer.canvas.height);
+        
+        // Check if spriteData exists and has pixels
+        if (!spriteData || !spriteData.pixels || spriteData.pixels.length === 0) {
+            // Draw fallback placeholder
+            const centerX = this.spriteViewer.canvas.width / 2;
+            const centerY = this.spriteViewer.canvas.height / 2;
+            
+            this.spriteViewer.ctx.fillStyle = '#00ff00';
+            this.spriteViewer.ctx.fillRect(centerX - 50, centerY - 50, 100, 100);
+            this.updateFrameInfo();
+            return;
+        }
+        
+        // Draw actual sprite data if available
+        if (spriteData.pixels && spriteData.pixels.length > 0) {
+            const centerX = this.spriteViewer.canvas.width / 2;
+            const centerY = this.spriteViewer.canvas.height / 2;
+            const scale = 8; // Scale up the sprite
+            
+            // Filter pixels for current frame
+            const currentFramePixels = spriteData.pixels.filter(pixel => 
+                pixel.frame === this.spriteViewer.currentFrame || pixel.frame === undefined
+            );
+            
+            // Draw each pixel
+            currentFramePixels.forEach(pixel => {
+                this.spriteViewer.ctx.fillStyle = pixel.color || '#FF0000';
+                const x = centerX + (pixel.x - spriteData.width/2) * scale;
+                const y = centerY + (pixel.y - spriteData.height/2) * scale;
+                this.spriteViewer.ctx.fillRect(x, y, scale, scale);
+            });
+        } else {
+            // Fallback: draw a placeholder sprite
+            const centerX = this.spriteViewer.canvas.width / 2;
+            const centerY = this.spriteViewer.canvas.height / 2;
+            
+            this.spriteViewer.ctx.fillStyle = '#00ff00';
+            this.spriteViewer.ctx.fillRect(centerX - 50, centerY - 50, 100, 100);
+        }
+        
+        // Update frame info
+        this.updateFrameInfo();
+    }
+    
+    playAnimation() {
+        if (!this.spriteViewer) return;
+        this.spriteViewer.isPlaying = true;
+        this.animateSprite();
+    }
+    
+    pauseAnimation() {
+        if (!this.spriteViewer) return;
+        this.spriteViewer.isPlaying = false;
+    }
+    
+    stopAnimation() {
+        if (!this.spriteViewer) return;
+        this.spriteViewer.isPlaying = false;
+        this.spriteViewer.currentFrame = 0;
+        this.loadSpriteInViewer(this.currentSprite);
+    }
+    
+    animateSprite() {
+        if (!this.spriteViewer || !this.spriteViewer.isPlaying || !this.currentSprite) return;
+        
+        // Use actual frame count from sprite data
+        const frameCount = this.currentSprite.frames || 1;
+        this.spriteViewer.currentFrame = (this.spriteViewer.currentFrame + 1) % frameCount;
+        this.loadSpriteInViewer(this.currentSprite);
+        
+        setTimeout(() => this.animateSprite(), 200); // 5 FPS
+    }
+    
+    zoomIn() {
+        if (!this.spriteViewer) return;
+        this.spriteViewer.zoom = Math.min(this.spriteViewer.zoom * 1.2, 5);
+        this.loadSpriteInViewer(this.currentSprite);
+    }
+    
+    zoomOut() {
+        if (!this.spriteViewer) return;
+        this.spriteViewer.zoom = Math.max(this.spriteViewer.zoom / 1.2, 0.2);
+        this.loadSpriteInViewer(this.currentSprite);
+    }
+    
+    resetZoom() {
+        if (!this.spriteViewer) return;
+        this.spriteViewer.zoom = 1;
+        this.spriteViewer.panX = 0;
+        this.spriteViewer.panY = 0;
+        this.loadSpriteInViewer(this.currentSprite);
+    }
+    
+    exportSprite(format) {
+        if (!this.spriteViewer) return;
+        
+        const canvas = this.spriteViewer.canvas;
+        const dataURL = canvas.toDataURL(`image/${format}`);
+        
+        // Create download link
+        const link = document.createElement('a');
+        link.download = `sprite.${format}`;
+        link.href = dataURL;
+        link.click();
+        
+        this.addOutputLine(`📁 Sprite exported as ${format.toUpperCase()}`);
+    }
+    
+    updateFrameInfo() {
+        const frameInfo = document.getElementById('frameInfo');
+        const frameSlider = document.getElementById('frameSlider');
+        
+        if (frameInfo && this.spriteViewer && this.currentSprite) {
+            const frameCount = this.currentSprite.frames || 1;
+            frameInfo.textContent = `Frame ${this.spriteViewer.currentFrame + 1} of ${frameCount}`;
+            
+            // Update frame slider
+            if (frameSlider) {
+                frameSlider.max = frameCount - 1;
+                frameSlider.value = this.spriteViewer.currentFrame;
+            }
+        }
+    }
+    
+    loadAndPlaySprite(spriteData) {
+        try {
+            this.spritePlayer.init();
+            this.spritePlayer.loadSprite(spriteData);
+            this.spritePlayer.play();
+        } catch (error) {
+            console.error('Error loading sprite:', error);
+            this.addOutputLine(`Error loading sprite: ${error.message}`);
+        }
+    }
+
+    // Viking Game Methods
+    initVikingGame() {
+        this.vikingGame = {
+            canvas: null,
+            ctx: null,
+            isRunning: false,
+            isPaused: false,
+            score: 0,
+            lives: 3,
+            level: 1,
+            player: {
+                x: 320,
+                y: 240,
+                size: 16,
+                speed: 3,
+                direction: { x: 0, y: 0 }
+            },
+            enemies: [],
+            coins: [],
+            walls: [],
+            keys: {},
+            gameLoop: null
+        };
+        
+        // Initialize game canvas
+        const canvas = document.getElementById('vikingGameCanvas');
+        if (canvas) {
+            this.vikingGame.canvas = canvas;
+            this.vikingGame.ctx = canvas.getContext('2d');
+        }
+        
+        // Set up keyboard controls
+        this.setupGameControls();
+        
+        // Initialize game objects
+        this.initGameObjects();
+    }
+
+    setupGameControls() {
+        document.addEventListener('keydown', (e) => {
+            if (!this.vikingGame || !this.vikingGame.isRunning) return;
+            
+            this.vikingGame.keys[e.code] = true;
+            
+            // Prevent default arrow key behavior
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+                e.preventDefault();
+            }
+        });
+        
+        document.addEventListener('keyup', (e) => {
+            if (!this.vikingGame) return;
+            this.vikingGame.keys[e.code] = false;
+        });
+    }
+
+    initGameObjects() {
+        // Create walls (maze)
+        this.vikingGame.walls = [
+            // Outer walls
+            { x: 0, y: 0, width: 640, height: 20 },
+            { x: 0, y: 460, width: 640, height: 20 },
+            { x: 0, y: 0, width: 20, height: 480 },
+            { x: 620, y: 0, width: 20, height: 480 },
+            
+            // Inner maze walls
+            { x: 100, y: 100, width: 200, height: 20 },
+            { x: 340, y: 100, width: 200, height: 20 },
+            { x: 100, y: 200, width: 20, height: 100 },
+            { x: 520, y: 200, width: 20, height: 100 },
+            { x: 200, y: 300, width: 240, height: 20 },
+            { x: 200, y: 400, width: 240, height: 20 }
+        ];
+        
+        // Create enemies (crows)
+        this.vikingGame.enemies = [
+            { x: 150, y: 150, size: 16, speed: 1, direction: { x: 1, y: 0 } },
+            { x: 450, y: 150, size: 16, speed: 1, direction: { x: -1, y: 0 } },
+            { x: 150, y: 350, size: 16, speed: 1, direction: { x: 0, y: 1 } },
+            { x: 450, y: 350, size: 16, speed: 1, direction: { x: 0, y: -1 } }
+        ];
+        
+        // Create coins
+        this.vikingGame.coins = [];
+        for (let i = 0; i < 20; i++) {
+            this.vikingGame.coins.push({
+                x: Math.random() * 600 + 20,
+                y: Math.random() * 400 + 20,
+                size: 8,
+                collected: false
+            });
+        }
+    }
+
+    startVikingGame() {
+        if (!this.vikingGame) {
+            this.initVikingGame();
+        }
+        
+        this.vikingGame.isRunning = true;
+        this.vikingGame.isPaused = false;
+        this.vikingGame.score = 0;
+        this.vikingGame.lives = 3;
+        this.vikingGame.level = 1;
+        
+        // Reset player position
+        this.vikingGame.player.x = 320;
+        this.vikingGame.player.y = 240;
+        
+        // Start game loop
+        this.vikingGameLoop();
+        
+        this.addOutputLine('🎮 Viking Pac-Man game started! Use arrow keys to move!');
+    }
+
+    pauseVikingGame() {
+        if (this.vikingGame) {
+            this.vikingGame.isPaused = !this.vikingGame.isPaused;
+            if (!this.vikingGame.isPaused) {
+                this.vikingGameLoop();
+            }
+        }
+    }
+
+    resetVikingGame() {
+        if (this.vikingGame) {
+            this.vikingGame.isRunning = false;
+            this.vikingGame.isPaused = false;
+            if (this.vikingGame.gameLoop) {
+                clearInterval(this.vikingGame.gameLoop);
+            }
+            this.initGameObjects();
+            this.updateGameUI();
+        }
+    }
+
+    closeVikingGame() {
+        const modal = document.getElementById('vikingGameModal');
+        if (modal) {
+            modal.style.display = 'none';
+            if (this.vikingGame && this.vikingGame.gameLoop) {
+                clearInterval(this.vikingGame.gameLoop);
+            }
+        }
+    }
+
+    vikingGameLoop() {
+        if (!this.vikingGame || !this.vikingGame.isRunning || this.vikingGame.isPaused) return;
+        
+        this.updateVikingGame();
+        this.drawVikingGame();
+        
+        this.vikingGame.gameLoop = setTimeout(() => this.vikingGameLoop(), 1000 / 60); // 60 FPS
+    }
+
+    updateVikingGame() {
+        // Update player movement
+        if (this.vikingGame.keys['ArrowUp']) {
+            this.vikingGame.player.direction.y = -1;
+        } else if (this.vikingGame.keys['ArrowDown']) {
+            this.vikingGame.player.direction.y = 1;
+        } else {
+            this.vikingGame.player.direction.y = 0;
+        }
+        
+        if (this.vikingGame.keys['ArrowLeft']) {
+            this.vikingGame.player.direction.x = -1;
+        } else if (this.vikingGame.keys['ArrowRight']) {
+            this.vikingGame.player.direction.x = 1;
+        } else {
+            this.vikingGame.player.direction.x = 0;
+        }
+        
+        // Move player
+        const newX = this.vikingGame.player.x + this.vikingGame.player.direction.x * this.vikingGame.player.speed;
+        const newY = this.vikingGame.player.y + this.vikingGame.player.direction.y * this.vikingGame.player.speed;
+        
+        // Check wall collisions
+        if (!this.checkWallCollision(newX, this.vikingGame.player.y, this.vikingGame.player.size)) {
+            this.vikingGame.player.x = newX;
+        }
+        if (!this.checkWallCollision(this.vikingGame.player.x, newY, this.vikingGame.player.size)) {
+            this.vikingGame.player.y = newY;
+        }
+        
+        // Update enemies
+        this.vikingGame.enemies.forEach(enemy => {
+            // Simple AI: move towards player
+            const dx = this.vikingGame.player.x - enemy.x;
+            const dy = this.vikingGame.player.y - enemy.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance > 0) {
+                enemy.x += (dx / distance) * enemy.speed;
+                enemy.y += (dy / distance) * enemy.speed;
+            }
+        });
+        
+        // Check coin collection
+        this.vikingGame.coins.forEach(coin => {
+            if (!coin.collected) {
+                const dx = this.vikingGame.player.x - coin.x;
+                const dy = this.vikingGame.player.y - coin.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < this.vikingGame.player.size + coin.size) {
+                    coin.collected = true;
+                    this.vikingGame.score += 10;
+                }
+            }
+        });
+        
+        // Check enemy collisions
+        this.vikingGame.enemies.forEach(enemy => {
+            const dx = this.vikingGame.player.x - enemy.x;
+            const dy = this.vikingGame.player.y - enemy.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance < this.vikingGame.player.size + enemy.size) {
+                this.vikingGame.lives--;
+                if (this.vikingGame.lives <= 0) {
+                    this.gameOver();
+                } else {
+                    // Reset player position
+                    this.vikingGame.player.x = 320;
+                    this.vikingGame.player.y = 240;
+                }
+            }
+        });
+        
+        // Check win condition
+        const remainingCoins = this.vikingGame.coins.filter(coin => !coin.collected).length;
+        if (remainingCoins === 0) {
+            this.levelComplete();
+        }
+        
+        this.updateGameUI();
+    }
+
+    checkWallCollision(x, y, size) {
+        return this.vikingGame.walls.some(wall => {
+            return x < wall.x + wall.width &&
+                   x + size > wall.x &&
+                   y < wall.y + wall.height &&
+                   y + size > wall.y;
+        });
+    }
+
+    drawVikingGame() {
+        if (!this.vikingGame || !this.vikingGame.ctx) return;
+        
+        const ctx = this.vikingGame.ctx;
+        const canvas = this.vikingGame.canvas;
+        
+        // Clear canvas
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw walls
+        ctx.fillStyle = '#00ff00';
+        this.vikingGame.walls.forEach(wall => {
+            ctx.fillRect(wall.x, wall.y, wall.width, wall.height);
+        });
+        
+        // Draw coins
+        ctx.fillStyle = '#ffff00';
+        this.vikingGame.coins.forEach(coin => {
+            if (!coin.collected) {
+                ctx.fillRect(coin.x, coin.y, coin.size, coin.size);
+            }
+        });
+        
+        // Draw enemies (crows)
+        ctx.fillStyle = '#0000ff';
+        this.vikingGame.enemies.forEach(enemy => {
+            ctx.fillRect(enemy.x, enemy.y, enemy.size, enemy.size);
+        });
+        
+        // Draw player (Viking head)
+        ctx.fillStyle = '#00ff00';
+        ctx.fillRect(this.vikingGame.player.x, this.vikingGame.player.y, this.vikingGame.player.size, this.vikingGame.player.size);
+    }
+
+    updateGameUI() {
+        const scoreElement = document.getElementById('gameScore');
+        const livesElement = document.getElementById('gameLives');
+        const levelElement = document.getElementById('gameLevel');
+        
+        if (scoreElement) scoreElement.textContent = this.vikingGame.score;
+        if (livesElement) livesElement.textContent = this.vikingGame.lives;
+        if (levelElement) levelElement.textContent = this.vikingGame.level;
+    }
+
+    gameOver() {
+        this.vikingGame.isRunning = false;
+        this.addOutputLine(`💀 Game Over! Final Score: ${this.vikingGame.score}`);
+    }
+
+    levelComplete() {
+        this.vikingGame.level++;
+        this.vikingGame.score += 100;
+        this.addOutputLine(`🎉 Level Complete! Score: ${this.vikingGame.score}`);
+        
+        // Reset for next level
+        this.initGameObjects();
+        this.vikingGame.player.x = 320;
+        this.vikingGame.player.y = 240;
+    }
+
+    showVikingGame() {
+        const modal = document.getElementById('vikingGameModal');
+        if (modal) {
+            modal.style.display = 'flex';
+            this.initVikingGame();
+        }
+    }
+
+    showGameControls() {
+        this.addOutputLine('🎮 Viking Pac-Man Game Controls:');
+        this.addOutputLine('⬆️ Arrow Up: Move up');
+        this.addOutputLine('⬇️ Arrow Down: Move down');
+        this.addOutputLine('⬅️ Arrow Left: Move left');
+        this.addOutputLine('➡️ Arrow Right: Move right');
+        this.addOutputLine('🎯 Objective: Collect all coins while avoiding crow enemies!');
+        this.addOutputLine('💀 If a crow catches you, you lose a life!');
+        this.addOutputLine('🏆 Collect all coins to complete the level!');
     }
 }
 

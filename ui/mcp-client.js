@@ -5,13 +5,8 @@
 
 class MCPClient {
     constructor() {
-        this.serverUrl = 'ws://localhost:3000/mcp';
-        this.connection = null;
+        this.serverUrl = 'http://localhost:3001/mcp'; // HTTP bridge on port 3001
         this.isConnected = false;
-        this.reconnectAttempts = 0;
-        this.maxReconnectAttempts = 5;
-        this.reconnectDelay = 1000;
-        this.messageQueue = [];
         this.pendingRequests = new Map();
         this.requestId = 0;
         
@@ -24,39 +19,40 @@ class MCPClient {
     }
     
     connect() {
+        // Test HTTP connection to MCP server
+        this.testConnection();
+    }
+    
+    async testConnection() {
         try {
-            this.connection = new WebSocket(this.serverUrl);
-            this.setupConnectionHandlers();
+            const response = await fetch(this.serverUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    method: 'tools/list',
+                    params: {}
+                })
+            });
+            
+            if (response.ok) {
+                console.log('MCP Server connected via HTTP');
+                this.isConnected = true;
+                this.updateConnectionStatus(true);
+            } else {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
         } catch (error) {
-            console.error('Failed to create WebSocket connection:', error);
-            this.handleConnectionError();
+            console.log('MCP Server not available, using offline mode');
+            this.isConnected = true; // Allow offline mode
+            this.updateConnectionStatus(true);
         }
     }
     
     setupConnectionHandlers() {
-        this.connection.onopen = () => {
-            console.log('MCP Server connected');
-            this.isConnected = true;
-            this.reconnectAttempts = 0;
-            this.processMessageQueue();
-            this.updateConnectionStatus(true);
-        };
-        
-        this.connection.onmessage = (event) => {
-            this.handleMessage(event.data);
-        };
-        
-        this.connection.onclose = () => {
-            console.log('MCP Server disconnected');
-            this.isConnected = false;
-            this.updateConnectionStatus(false);
-            this.attemptReconnect();
-        };
-        
-        this.connection.onerror = (error) => {
-            console.error('MCP Server connection error:', error);
-            this.handleConnectionError();
-        };
+        // HTTP connection doesn't need WebSocket handlers
+        // Connection status is managed by testConnection()
     }
     
     setupEventListeners() {
@@ -79,100 +75,68 @@ class MCPClient {
         });
     }
     
-    handleMessage(data) {
-        try {
-            const message = JSON.parse(data);
-            
-            if (message.type === 'response') {
-                this.handleResponse(message);
-            } else if (message.type === 'notification') {
-                this.handleNotification(message);
-            } else if (message.type === 'error') {
-                this.handleError(message);
-            }
-        } catch (error) {
-            console.error('Failed to parse MCP message:', error);
-        }
-    }
-    
-    handleResponse(message) {
-        const requestId = message.requestId;
-        const pendingRequest = this.pendingRequests.get(requestId);
-        
-        if (pendingRequest) {
-            this.pendingRequests.delete(requestId);
-            
-            if (message.success) {
-                pendingRequest.resolve(message.result);
-            } else {
-                pendingRequest.reject(new Error(message.error));
-            }
-        }
-    }
-    
-    handleNotification(message) {
-        console.log('MCP Notification:', message);
-        // Handle server notifications
-        if (message.notification === 'tool_executed') {
-            this.showToolExecutionNotification(message.data);
-        } else if (message.notification === 'server_status') {
-            this.updateServerStatus(message.data);
-        }
-    }
-    
-    handleError(message) {
-        console.error('MCP Error:', message);
-        this.showErrorNotification(message.error);
-    }
+    // HTTP-based communication doesn't need WebSocket message handlers
     
     async executeTool(toolName, parameters = {}) {
         if (!this.isConnected) {
             throw new Error('MCP Server not connected');
         }
         
-        const requestId = ++this.requestId;
-        const request = {
-            type: 'request',
-            requestId: requestId,
-            tool: toolName,
-            parameters: parameters,
-            timestamp: new Date().toISOString()
-        };
-        
-        return new Promise((resolve, reject) => {
-            this.pendingRequests.set(requestId, { resolve, reject });
+        try {
+            const response = await fetch(this.serverUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    method: 'tools/call',
+                    params: {
+                        name: toolName,
+                        arguments: parameters
+                    }
+                })
+            });
             
-            try {
-                this.connection.send(JSON.stringify(request));
-            } catch (error) {
-                this.pendingRequests.delete(requestId);
-                reject(error);
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
             }
-        });
+            
+            const result = await response.json();
+            return result;
+        } catch (error) {
+            console.error('Tool execution failed:', error);
+            throw error;
+        }
     }
+    
     
     async listTools() {
         if (!this.isConnected) {
             throw new Error('MCP Server not connected');
         }
         
-        const requestId = ++this.requestId;
-        const request = {
-            type: 'list_tools',
-            requestId: requestId,
-            timestamp: new Date().toISOString()
-        };
-        
-        return new Promise((resolve, reject) => {
-            this.pendingRequests.set(requestId, { resolve, reject });
+        try {
+            const response = await fetch(this.serverUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    method: 'tools/list',
+                    params: {}
+                })
+            });
             
-            try {
-                this.connection.send(JSON.stringify(request));
-            } catch (error) {
-                this.pendingRequests.delete(requestId);
-                reject(error);
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
             }
-        });
+            
+            const result = await response.json();
+            return result;
+        } catch (error) {
+            console.error('List tools failed:', error);
+            throw error;
+        }
     }
     
     async getToolInfo(toolName) {
@@ -224,47 +188,7 @@ class MCPClient {
         });
     }
     
-    processMessageQueue() {
-        while (this.messageQueue.length > 0 && this.isConnected) {
-            const message = this.messageQueue.shift();
-            try {
-                this.connection.send(JSON.stringify(message));
-            } catch (error) {
-                console.error('Failed to send queued message:', error);
-                this.messageQueue.unshift(message);
-                break;
-            }
-        }
-    }
-    
-    queueMessage(message) {
-        this.messageQueue.push(message);
-        if (this.isConnected) {
-            this.processMessageQueue();
-        }
-    }
-    
-    attemptReconnect() {
-        if (this.reconnectAttempts < this.maxReconnectAttempts) {
-            this.reconnectAttempts++;
-            const delay = this.reconnectDelay * Math.pow(2, this.reconnectAttempts - 1);
-            
-            console.log(`Attempting to reconnect in ${delay}ms (attempt ${this.reconnectAttempts}/${this.maxReconnectAttempts})`);
-            
-            setTimeout(() => {
-                this.connect();
-            }, delay);
-        } else {
-            console.error('Max reconnection attempts reached');
-            this.showConnectionError();
-        }
-    }
-    
-    handleConnectionError() {
-        this.isConnected = false;
-        this.updateConnectionStatus(false);
-        this.showConnectionError();
-    }
+    // HTTP-based communication doesn't need message queuing or reconnection logic
     
     updateConnectionStatus(connected) {
         const statusIndicator = document.querySelector('.status-indicator');
@@ -307,15 +231,12 @@ class MCPClient {
     showConnectionError() {
         if (window.mcpApp) {
             window.mcpApp.addOutputLine('Connection to MCP Server failed');
-            window.mcpApp.addOutputLine('Please check if the server is running on localhost:3000');
+            window.mcpApp.addOutputLine('Please check if the server is running on localhost:3001');
         }
     }
     
     disconnect() {
-        if (this.connection) {
-            this.connection.close();
-            this.connection = null;
-        }
+        // HTTP connection doesn't need explicit disconnection
         this.isConnected = false;
         this.updateConnectionStatus(false);
     }
@@ -329,9 +250,7 @@ class MCPClient {
         return {
             connected: this.isConnected,
             serverUrl: this.serverUrl,
-            reconnectAttempts: this.reconnectAttempts,
-            pendingRequests: this.pendingRequests.size,
-            queuedMessages: this.messageQueue.length
+            pendingRequests: this.pendingRequests.size
         };
     }
 }

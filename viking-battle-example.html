@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiny Vikings Battle System</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .battle-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .viking, .player {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .weapon {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .health {
+            width: 100%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .health-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            transition: width 0.5s ease;
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+        .result {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+        .tools {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .tool {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .tool:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .tool.selected {
+            background: #4ecdc4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚔️ Tiny Vikings Battle System</h1>
+        <p>Load a Viking and match your tools for battle!</p>
+        
+        <div class="battle-area">
+            <div class="viking">
+                <h3>🛡️ Viking</h3>
+                <div id="viking-weapon" class="weapon">Loading...</div>
+                <div class="health">
+                    <div id="viking-health" class="health-bar" style="width: 100%"></div>
+                </div>
+                <div id="viking-info">Waiting for Viking...</div>
+            </div>
+            
+            <div class="player">
+                <h3>⚒️ Player</h3>
+                <div id="player-weapon" class="weapon">Select Tool</div>
+                <div class="health">
+                    <div id="player-health" class="health-bar" style="width: 100%"></div>
+                </div>
+                <div class="tools">
+                    <div class="tool" data-weapon="Axe">🪓 Axe</div>
+                    <div class="tool" data-weapon="Sword">⚔️ Sword</div>
+                    <div class="tool" data-weapon="Shield">🛡️ Shield</div>
+                    <div class="tool" data-weapon="Hammer">🔨 Hammer</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="result" id="battle-result" style="display: none;">
+            <div id="result-text"></div>
+        </div>
+        
+        <div style="text-align: center;">
+            <button onclick="loadViking()">🛡️ Load Viking</button>
+            <button onclick="startBattle()">⚔️ Start Battle</button>
+            <button onclick="resetBattle()">🔄 Reset</button>
+        </div>
+    </div>
+
+    <script>
+        // Tiny Vikings Battle System
+        let currentViking = null;
+        let selectedWeapon = null;
+        let playerTools = ['Axe', 'Sword', 'Shield', 'Hammer'];
+        
+        // Initialize tool selection
+        document.querySelectorAll('.tool').forEach(tool => {
+            tool.addEventListener('click', () => {
+                document.querySelectorAll('.tool').forEach(t => t.classList.remove('selected'));
+                tool.classList.add('selected');
+                selectedWeapon = tool.dataset.weapon;
+                document.getElementById('player-weapon').textContent = selectedWeapon;
+            });
+        });
+        
+        // Load Viking function
+        async function loadViking() {
+            try {
+                const vikingId = '593fd1908cf7167167ceae66fe4575063d1effa593e13f697f990d48d9bef33ai160';
+                
+                // Simulate getting Viking metadata
+                const viking = await getVikingForBattle(vikingId);
+                currentViking = viking;
+                
+                document.getElementById('viking-weapon').textContent = viking.weapon;
+                document.getElementById('viking-info').textContent = `${viking.helmet} helmet, ${viking.background} background`;
+                
+                console.log('Viking loaded:', viking);
+                
+            } catch (error) {
+                console.error('Failed to load Viking:', error);
+                alert('Failed to load Viking: ' + error.message);
+            }
+        }
+        
+        // Start battle function
+        function startBattle() {
+            if (!currentViking) {
+                alert('Please load a Viking first!');
+                return;
+            }
+            
+            if (!selectedWeapon) {
+                alert('Please select a weapon!');
+                return;
+            }
+            
+            const result = calculateBattle(currentViking.weapon, selectedWeapon);
+            
+            // Update health bars
+            document.getElementById('viking-health').style.width = result.vikingHealth + '%';
+            document.getElementById('player-health').style.width = result.playerHealth + '%';
+            
+            // Show result
+            const resultDiv = document.getElementById('battle-result');
+            const resultText = document.getElementById('result-text');
+            
+            resultText.innerHTML = `
+                <div>${result.outcome}</div>
+                <div style="font-size: 14px; margin-top: 10px;">
+                    Viking: ${result.vikingWeapon} | Player: ${result.playerWeapon}<br>
+                    Damage: ${result.damage} | Viking Health: ${result.vikingHealth}% | Player Health: ${result.playerHealth}%
+                </div>
+            `;
+            
+            resultDiv.style.display = 'block';
+            
+            console.log('Battle result:', result);
+        }
+        
+        // Reset battle
+        function resetBattle() {
+            currentViking = null;
+            selectedWeapon = null;
+            
+            document.getElementById('viking-weapon').textContent = 'Loading...';
+            document.getElementById('viking-info').textContent = 'Waiting for Viking...';
+            document.getElementById('player-weapon').textContent = 'Select Tool';
+            
+            document.getElementById('viking-health').style.width = '100%';
+            document.getElementById('player-health').style.width = '100%';
+            
+            document.querySelectorAll('.tool').forEach(t => t.classList.remove('selected'));
+            document.getElementById('battle-result').style.display = 'none';
+        }
+        
+        // Mock functions (replace with actual Open Ordinal API calls)
+        async function getVikingForBattle(inscriptionId) {
+            // Simulate API call delay
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // Mock Viking data
+            const weapons = ['Axe', 'Sword', 'Shield'];
+            const helmets = ['Horned', 'Plain', 'Crown'];
+            const backgrounds = ['Snow', 'Forest', 'Mountain'];
+            
+            return {
+                inscriptionId,
+                weapon: weapons[Math.floor(Math.random() * weapons.length)],
+                helmet: helmets[Math.floor(Math.random() * helmets.length)],
+                background: backgrounds[Math.floor(Math.random() * backgrounds.length)],
+                metadata: {
+                    name: 'Tiny Vikings',
+                    totalCount: 1000
+                }
+            };
+        }
+        
+        function calculateBattle(vikingWeapon, playerWeapon) {
+            const advantages = {
+                'Axe': { beats: ['Sword'], weakTo: ['Shield'] },
+                'Sword': { beats: ['Shield'], weakTo: ['Axe'] },
+                'Shield': { beats: ['Axe'], weakTo: ['Sword'] }
+            };
+            
+            const vikingAdvantage = advantages[vikingWeapon];
+            const playerAdvantage = advantages[playerWeapon];
+            
+            let outcome = 'Draw';
+            let damage = 50;
+            
+            if (vikingAdvantage && vikingAdvantage.beats.includes(playerWeapon)) {
+                outcome = 'Viking Wins!';
+                damage = 75;
+            } else if (playerAdvantage && playerAdvantage.beats.includes(vikingWeapon)) {
+                outcome = 'Player Wins!';
+                damage = 25;
+            }
+            
+            return {
+                outcome,
+                damage,
+                vikingWeapon,
+                playerWeapon,
+                vikingHealth: 100 - damage,
+                playerHealth: 100 - (outcome === 'Viking Wins!' ? 75 : 25)
+            };
+        }
+    </script>
+</body>
+</html>

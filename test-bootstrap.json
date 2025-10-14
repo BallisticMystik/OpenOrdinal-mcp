@@ -1,0 +1,13 @@
+{
+  "method": "tools/call",
+  "params": {
+    "name": "bootstrap_ordinal",
+    "arguments": {
+      "mode": 4,
+      "sat": 123456789,
+      "data": {
+        "text": "Hello World!"
+      }
+    }
+  }
+}

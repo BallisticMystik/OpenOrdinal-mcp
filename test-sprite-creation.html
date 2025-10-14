@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Sprite Creation</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #00ff00;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #00ff00;
+        }
+        button {
+            background: #000;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #00ff00;
+            color: #000;
+        }
+        .sprite-viewer {
+            width: 200px;
+            height: 200px;
+            border: 2px solid #00ff00;
+            background: #000;
+            margin: 10px 0;
+        }
+        .output {
+            background: #001100;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #00ff00;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 Aseprite MCP Sprite Creation Test</h1>
+    
+    <div class="test-section">
+        <h2>Create Sprite</h2>
+        <button onclick="createBouncingBall()">Create Bouncing Ball</button>
+        <button onclick="createVikingSprite()">Create Viking Sprite</button>
+        <button onclick="createSimpleSprite()">Create Simple Sprite</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Sprite Viewer</h2>
+        <canvas id="spriteCanvas" class="sprite-viewer" width="200" height="200"></canvas>
+        <div>
+            <button onclick="playSprite()">Play Animation</button>
+            <button onclick="pauseSprite()">Pause</button>
+            <button onclick="stopSprite()">Stop</button>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Output</h2>
+        <div id="output" class="output"></div>
+    </div>
+
+    <script>
+        let currentSprite = null;
+        let animationId = null;
+        let currentFrame = 0;
+        let isPlaying = false;
+        
+        const canvas = document.getElementById('spriteCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function log(message) {
+            const output = document.getElementById('output');
+            output.innerHTML += `<div>${new Date().toLocaleTimeString()}: ${message}</div>`;
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        async function createBouncingBall() {
+            log('🎯 Creating bouncing ball sprite...');
+            try {
+                const response = await fetch('http://localhost:3001/mcp', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        method: 'tools/call',
+                        params: {
+                            name: 'create_sprite_from_prompt',
+                            arguments: {
+                                prompt: 'create a red bouncing ball animation',
+                                width: 32,
+                                height: 32,
+                                filename: 'bouncing-ball.aseprite',
+                                style: 'pixel art'
+                            }
+                        }
+                    })
+                });
+                
+                const result = await response.json();
+                log(`✅ Sprite created: ${JSON.stringify(result, null, 2)}`);
+                
+                if (result.sprite) {
+                    currentSprite = result.sprite;
+                    loadSpriteInViewer();
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        async function createVikingSprite() {
+            log('⚔️ Creating Viking sprite...');
+            try {
+                const response = await fetch('http://localhost:3001/mcp', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        method: 'tools/call',
+                        params: {
+                            name: 'create_viking_sprite',
+                            arguments: {
+                                traits: ['helmet', 'beard', 'axe'],
+                                width: 32,
+                                height: 32,
+                                filename: 'viking.aseprite'
+                            }
+                        }
+                    })
+                });
+                
+                const result = await response.json();
+                log(`✅ Viking sprite created: ${JSON.stringify(result, null, 2)}`);
+                
+                if (result.sprite) {
+                    currentSprite = result.sprite;
+                    loadSpriteInViewer();
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        async function createSimpleSprite() {
+            log('🎨 Creating simple sprite...');
+            try {
+                const response = await fetch('http://localhost:3001/mcp', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        method: 'tools/call',
+                        params: {
+                            name: 'create_canvas',
+                            arguments: {
+                                width: 32,
+                                height: 32,
+                                filename: 'simple-sprite.aseprite'
+                            }
+                        }
+                    })
+                });
+                
+                const result = await response.json();
+                log(`✅ Simple sprite created: ${JSON.stringify(result, null, 2)}`);
+                
+                if (result.sprite) {
+                    currentSprite = result.sprite;
+                    loadSpriteInViewer();
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`);
+            }
+        }
+        
+        function loadSpriteInViewer() {
+            if (!currentSprite) {
+                log('❌ No sprite to load');
+                return;
+            }
+            
+            log(`🎬 Loading sprite: ${currentSprite.name || 'Unknown'} (${currentSprite.frames || 1} frames)`);
+            drawCurrentFrame();
+        }
+        
+        function drawCurrentFrame() {
+            if (!currentSprite || !ctx) return;
+            
+            // Clear canvas
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Check if sprite has valid pixel data
+            if (!currentSprite.pixels || currentSprite.pixels.length === 0) {
+                // Draw fallback
+                ctx.fillStyle = '#00ff00';
+                ctx.font = '16px monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(`Sprite Frame ${currentFrame + 1}`, canvas.width / 2, canvas.height / 2);
+                ctx.fillText(`Playing: ${currentSprite.name || 'Unknown'}`, canvas.width / 2, canvas.height / 2 + 20);
+                return;
+            }
+            
+            // Draw actual sprite data if available
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const scale = 4; // Scale up the sprite
+            
+            // Filter pixels for current frame
+            const currentFramePixels = currentSprite.pixels.filter(pixel => 
+                pixel.frame === currentFrame || pixel.frame === undefined
+            );
+            
+            // Draw each pixel
+            currentFramePixels.forEach(pixel => {
+                ctx.fillStyle = pixel.color || '#FF0000';
+                const x = centerX + (pixel.x - currentSprite.width/2) * scale;
+                const y = centerY + (pixel.y - currentSprite.height/2) * scale;
+                ctx.fillRect(x, y, scale, scale);
+            });
+            
+            log(`🎨 Drew frame ${currentFrame + 1} with ${currentFramePixels.length} pixels`);
+        }
+        
+        function playSprite() {
+            if (!currentSprite) {
+                log('❌ No sprite to play');
+                return;
+            }
+            
+            if (isPlaying) {
+                log('⏸️ Animation already playing');
+                return;
+            }
+            
+            isPlaying = true;
+            log('▶️ Starting animation...');
+            
+            function animate() {
+                if (!isPlaying) return;
+                
+                drawCurrentFrame();
+                currentFrame = (currentFrame + 1) % (currentSprite.frames || 1);
+                
+                animationId = setTimeout(animate, 200); // 5 FPS
+            }
+            
+            animate();
+        }
+        
+        function pauseSprite() {
+            if (animationId) {
+                clearTimeout(animationId);
+                animationId = null;
+            }
+            isPlaying = false;
+            log('⏸️ Animation paused');
+        }
+        
+        function stopSprite() {
+            if (animationId) {
+                clearTimeout(animationId);
+                animationId = null;
+            }
+            isPlaying = false;
+            currentFrame = 0;
+            drawCurrentFrame();
+            log('⏹️ Animation stopped');
+        }
+        
+        // Initialize
+        log('🚀 Sprite creation test ready!');
+        log('Click a button to create a sprite and see it in the viewer.');
+    </script>
+</body>
+</html>

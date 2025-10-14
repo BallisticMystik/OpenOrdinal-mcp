@@ -1,0 +1,9 @@
+{
+  "method": "tools/call",
+  "params": {
+    "name": "resolve_library_id",
+    "arguments": {
+      "libraryName": "react"
+    }
+  }
+}

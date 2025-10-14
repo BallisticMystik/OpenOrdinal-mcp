@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 Aseprite MCP Sprite Demo</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #00ff00;
+            margin: 0;
+            padding: 20px;
+        }
+        .demo-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .demo-button {
+            background: #000;
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            padding: 15px 30px;
+            margin: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .demo-button:hover {
+            background: #00ff00;
+            color: #000;
+        }
+        .output {
+            background: #001100;
+            padding: 15px;
+            border: 1px solid #00ff00;
+            margin: 20px 0;
+            text-align: left;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1>🎨 Aseprite MCP Sprite Demo</h1>
+        <p>Test the sprite creation and viewer functionality</p>
+        
+        <div class="status" id="status">
+            Ready to create sprites!
+        </div>
+        
+        <div>
+            <button class="demo-button" onclick="createBouncingBall()">
+                🎯 Create Bouncing Ball
+            </button>
+            <button class="demo-button" onclick="createSimpleSprite()">
+                🎨 Create Simple Sprite
+            </button>
+            <button class="demo-button" onclick="openSpriteViewer()">
+                👁️ Open Sprite Viewer
+            </button>
+        </div>
+        
+        <div class="output" id="output">
+            <div>🚀 Demo ready! Click a button to create a sprite.</div>
+        </div>
+    </div>
+
+    <script>
+        let currentSprite = null;
+        
+        function log(message) {
+            const output = document.getElementById('output');
+            const timestamp = new Date().toLocaleTimeString();
+            output.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        function updateStatus(message) {
+            document.getElementById('status').textContent = message;
+        }
+        
+        async function createBouncingBall() {
+            updateStatus('Creating bouncing ball sprite...');
+            log('🎯 Creating bouncing ball sprite...');
+            
+            try {
+                const response = await fetch('http://localhost:3001/mcp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        method: 'tools/call',
+                        params: {
+                            name: 'create_sprite_from_prompt',
+                            arguments: {
+                                prompt: 'create a red bouncing ball animation',
+                                width: 32,
+                                height: 32,
+                                filename: 'bouncing-ball.aseprite',
+                                style: 'pixel art'
+                            }
+                        }
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success && result.sprite) {
+                    currentSprite = result.sprite;
+                    log(`✅ Bouncing ball created! ${result.sprite.frames} frames, ${result.sprite.pixels.length} pixels`);
+                    updateStatus(`Sprite created: ${result.sprite.frames} frames`);
+                    
+                    // Show sprite in viewer
+                    showSpriteInViewer(result.sprite);
+                } else {
+                    log(`❌ Failed: ${result.error || 'Unknown error'}`);
+                    updateStatus('Failed to create sprite');
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`);
+                updateStatus('Error creating sprite');
+            }
+        }
+        
+        async function createSimpleSprite() {
+            updateStatus('Creating simple sprite...');
+            log('🎨 Creating simple sprite...');
+            
+            try {
+                const response = await fetch('http://localhost:3001/mcp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        method: 'tools/call',
+                        params: {
+                            name: 'create_canvas',
+                            arguments: {
+                                width: 32,
+                                height: 32,
+                                filename: 'simple-sprite.aseprite'
+                            }
+                        }
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success && result.sprite) {
+                    currentSprite = result.sprite;
+                    log(`✅ Simple sprite created! ${result.sprite.pixels.length} pixels`);
+                    updateStatus(`Sprite created: ${result.sprite.pixels.length} pixels`);
+                    
+                    // Show sprite in viewer
+                    showSpriteInViewer(result.sprite);
+                } else {
+                    log(`❌ Failed: ${result.error || 'Unknown error'}`);
+                    updateStatus('Failed to create sprite');
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`);
+                updateStatus('Error creating sprite');
+            }
+        }
+        
+        function showSpriteInViewer(spriteData) {
+            // Create a simple sprite viewer
+            const viewer = document.createElement('div');
+            viewer.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                z-index: 2000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+            `;
+            
+            const canvas = document.createElement('canvas');
+            canvas.width = 400;
+            canvas.height = 400;
+            canvas.style.cssText = `
+                border: 3px solid #00ff00;
+                background: #000;
+                image-rendering: pixelated;
+            `;
+            
+            const ctx = canvas.getContext('2d');
+            
+            // Draw sprite
+            if (spriteData.pixels && spriteData.pixels.length > 0) {
+                const centerX = canvas.width / 2;
+                const centerY = canvas.height / 2;
+                const scale = 8;
+                
+                // Filter pixels for frame 0
+                const frame0Pixels = spriteData.pixels.filter(pixel => 
+                    pixel.frame === 0 || pixel.frame === undefined
+                );
+                
+                // Draw each pixel
+                frame0Pixels.forEach(pixel => {
+                    ctx.fillStyle = pixel.color || '#FF0000';
+                    const x = centerX + (pixel.x - spriteData.width/2) * scale;
+                    const y = centerY + (pixel.y - spriteData.height/2) * scale;
+                    ctx.fillRect(x, y, scale, scale);
+                });
+                
+                log(`🎨 Drew ${frame0Pixels.length} pixels in viewer`);
+            }
+            
+            // Add controls
+            const controls = document.createElement('div');
+            controls.style.cssText = `
+                margin-top: 20px;
+                display: flex;
+                gap: 10px;
+            `;
+            
+            const playBtn = document.createElement('button');
+            playBtn.textContent = 'Play Animation';
+            playBtn.style.cssText = `
+                background: #000;
+                color: #00ff00;
+                border: 1px solid #00ff00;
+                padding: 10px 20px;
+                cursor: pointer;
+                font-family: inherit;
+            `;
+            
+            const closeBtn = document.createElement('button');
+            closeBtn.textContent = 'Close';
+            closeBtn.style.cssText = `
+                background: #000;
+                color: #00ff00;
+                border: 1px solid #00ff00;
+                padding: 10px 20px;
+                cursor: pointer;
+                font-family: inherit;
+            `;
+            
+            closeBtn.onclick = () => {
+                document.body.removeChild(viewer);
+            };
+            
+            controls.appendChild(playBtn);
+            controls.appendChild(closeBtn);
+            
+            viewer.appendChild(canvas);
+            viewer.appendChild(controls);
+            document.body.appendChild(viewer);
+            
+            log('👁️ Sprite viewer opened');
+        }
+        
+        function openSpriteViewer() {
+            if (!currentSprite) {
+                log('❌ No sprite to view. Create a sprite first!');
+                return;
+            }
+            
+            showSpriteInViewer(currentSprite);
+        }
+        
+        // Initialize
+        log('🚀 Sprite demo ready!');
+        log('💡 Try creating a bouncing ball sprite to see the animation!');
+    </script>
+</body>
+</html>

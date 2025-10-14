@@ -1,0 +1,76 @@
+{
+  "chainable_prompts_continued": [
+    {
+      "id": "3",
+      "title": "Integrate SpriteLoader for Asset Management", 
+      "description": "Integrate the existing SpriteLoader.ts implementation for real asset management functionality",
+      "prompt": "Integrate the existing SpriteLoader.ts class into the MCP server for real asset management:\n\n1. Import and use OrdinalSpriteLoader in index.ts\n2. Implement load_ordinal_sprite tool using the real SpriteLoader functionality\n3. Add get_ordinal_assets tool using SpriteLoader's asset management\n4. Implement export_ordinal_asset tool using SpriteLoader's export functionality\n5. Add create_fallback_sprite tool using SpriteLoader's fallback system\n\nEnsure proper error handling, timeout management, and iframe cleanup. Use the existing SpriteLoader.ts implementation as the foundation.",
+      "files_to_modify": ["index.ts", "SpriteLoader.ts"],
+      "dependencies": ["1"],
+      "estimated_time": "2-3 hours"
+    },
+    {
+      "id": "4",
+      "title": "Add Missing Open Ordinal API Functions",
+      "description": "Implement missing Open Ordinal API functions like getInscription, getSatAt, getSatPage, getSatAll",
+      "prompt": "Add the following missing Open Ordinal API functions to the MCP server:\n\n1. getInscription(inscriptionId, baseUrl) - Get inscription data\n2. getSatAt(sat, index, baseUrl) - Get SAT data at specific index\n3. getSatPage(sat, page, baseUrl) - Get SAT page data\n4. getSatAll() - Get all SATs\n5. getMetadata(id) - Get metadata for ordinal\n\nFor each function, create proper MCP tool definitions, implement real API calls to ordinals.com, add input validation, error handling, and meaningful responses. Follow the Open Ordinal API documentation patterns.",
+      "files_to_modify": ["index.ts"],
+      "dependencies": ["1"],
+      "estimated_time": "3-4 hours"
+    },
+    {
+      "id": "5",
+      "title": "Implement Real Bitcoin/Ordinal Market Data",
+      "description": "Replace placeholder market data functions with real API calls to Bitcoin and ordinal market services",
+      "prompt": "Replace placeholder implementations for Bitcoin and ordinal market data with real API calls:\n\n1. get_bitcoin_price - Integrate with real Bitcoin price APIs (CoinGecko, CoinMarketCap)\n2. get_ordinal_market_data - Connect to real ordinal market data sources\n3. Add real-time price tracking and market statistics\n4. Implement proper API key management and rate limiting\n5. Add caching for frequently accessed market data\n\nUse multiple data sources for reliability and implement proper error handling for API failures.",
+      "files_to_modify": ["index.ts"],
+      "dependencies": ["1"],
+      "estimated_time": "2-3 hours"
+    },
+    {
+      "id": "6",
+      "title": "Add Block Information and Blockchain Data Access",
+      "description": "Implement blockchain data access functions for block information, hashes, and timestamps",
+      "prompt": "Add blockchain data access functions to the MCP server:\n\n1. getBlockInfo(blockIdentifier) - Get block information\n2. getBlockHash(blockHeight) - Get block hash from height\n3. getBlockHeight(blockHash) - Get block height from hash\n4. getBlockTime(blockIdentifier) - Get block timestamp\n\nImplement these using Bitcoin RPC calls or blockchain APIs. Add proper input validation, error handling, and response formatting. Include support for both mainnet and testnet.",
+      "files_to_modify": ["index.ts"],
+      "dependencies": ["1"],
+      "estimated_time": "2-3 hours"
+    },
+    {
+      "id": "7",
+      "title": "Implement Parent/Child Ordinal Relationships",
+      "description": "Add functions for managing ordinal hierarchies and relationships",
+      "prompt": "Implement parent/child ordinal relationship functions:\n\n1. getParentsPage(ordinalId, pageNumber, pageSize) - Get parent ordinals with pagination\n2. getParentsAll(ordinalId) - Get all parent ordinals\n3. getChildrenPage(ordinalId, pageNumber, pageSize) - Get child ordinals with pagination\n4. getChildrenAll(ordinalId) - Get all child ordinals\n\nImplement these using ordinal relationship APIs, add proper pagination handling, error management, and response formatting. Include support for large datasets and efficient querying.",
+      "files_to_modify": ["index.ts"],
+      "dependencies": ["1"],
+      "estimated_time": "2-3 hours"
+    },
+    {
+      "id": "8",
+      "title": "Add Utility Functions and Caching",
+      "description": "Implement utility functions like getLatestId, importLatest, fetchLatest, and caching mechanisms",
+      "prompt": "Add utility functions and caching to the MCP server:\n\n1. getLatestId() - Get latest ordinal ID\n2. getLatestPath() - Get latest ordinal path\n3. importLatest() - Import latest ordinal data\n4. fetchLatest() - Fetch latest ordinal data\n5. cached() - Check cache status\n6. Add caching mechanism for frequently accessed data\n7. Implement cache invalidation and refresh strategies\n\nImplement proper caching using in-memory or Redis, add cache management functions, and ensure data consistency.",
+      "files_to_modify": ["index.ts"],
+      "dependencies": ["1"],
+      "estimated_time": "2-3 hours"
+    },
+    {
+      "id": "9",
+      "title": "Implement Real File Operations",
+      "description": "Replace placeholder file operations with real filesystem operations and proper error handling",
+      "prompt": "Replace placeholder file operations with real filesystem operations:\n\n1. read_file - Implement real file reading with proper encoding and error handling\n2. write_file - Add real file writing with atomic operations and backup\n3. list_directory - Implement real directory listing with filtering\n4. search_files - Add real file pattern matching using glob patterns\n5. grep_search - Implement real text search using ripgrep or similar\n\nAdd proper file permissions handling, path validation, security checks, and comprehensive error handling for all file operations.",
+      "files_to_modify": ["index.ts"],
+      "dependencies": ["1"],
+      "estimated_time": "2-3 hours"
+    },
+    {
+      "id": "10",
+      "title": "Add Comprehensive Error Handling and Validation",
+      "description": "Implement comprehensive error handling and input validation for all API calls",
+      "prompt": "Add comprehensive error handling and validation to all MCP tools:\n\n1. Input validation for all tool parameters\n2. API rate limiting and retry logic\n3. Network error handling and timeouts\n4. Data validation and sanitization\n5. Proper error messages and logging\n6. Graceful degradation for service failures\n7. Input sanitization for security\n\nImplement a centralized error handling system, add logging for debugging, and ensure all tools have proper validation and error recovery mechanisms.",
+      "files_to_modify": ["index.ts"],
+      "dependencies": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+      "estimated_time": "3-4 hours"
+    }
+  ]
+}

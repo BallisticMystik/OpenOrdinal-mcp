@@ -16,7 +16,7 @@ fi
 
 # Run basic syntax check
 echo "🔍 Checking TypeScript syntax..."
-bun build index.ts --outdir /tmp/test-build 2>/dev/null
+bun build index.ts --outdir /tmp/test-build --target bun 2>/dev/null
 if [ $? -eq 0 ]; then
     echo "✅ TypeScript syntax check passed"
 else
